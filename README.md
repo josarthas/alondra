@@ -1,10 +1,10 @@
 # Alondra
 
-Dibuja en 3D estrellas, agujeros negros, púlsares, nebulosas y otros objetos del cielo a partir de sus datos, y simula sistemas planetarios, cúmulos, galaxias y choques de galaxias. Usa WebGL directo, sin dependencias ni conexión. Pesa unos 86 KB comprimida.
+Dibuja en 3D estrellas, agujeros negros, púlsares, nebulosas y otros objetos del cielo a partir de sus datos, y simula sistemas planetarios, cúmulos, galaxias y choques de galaxias. Usa WebGL directo, sin dependencias ni conexión. Pesa unos 89 KB comprimida.
 
 ![Agujero negro, púlsar, galaxia espiral, pareja de estrellas, choque de galaxias, sistema solar, resto de supernova y nebulosa planetaria](https://raw.githubusercontent.com/josarthas/alondra/main/docs/portada.jpg)
 
-Ocho objetos reales dibujados por la biblioteca a partir de sus datos. Son recreaciones, no fotografías.
+Ocho objetos reales dibujados por la biblioteca a partir de sus datos. Son recreaciones, no fotografías. **[Pruébala en la página de demostración](https://josarthas.github.io/alondra/)**: 36 objetos reales con datos que puedes cambiar.
 
 Versión 0.5.0. Todavía no está publicada en npm. [English](README.en.md)
 

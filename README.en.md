@@ -1,10 +1,10 @@
 # Alondra
 
-Draws stars, black holes, pulsars, nebulae, and other celestial objects in 3D from their data, and simulates planetary systems, clusters, galaxies, and galaxy collisions. Plain WebGL, no dependencies, works offline. About 86 KB compressed.
+Draws stars, black holes, pulsars, nebulae, and other celestial objects in 3D from their data, and simulates planetary systems, clusters, galaxies, and galaxy collisions. Plain WebGL, no dependencies, works offline. About 89 KB compressed.
 
 ![Black hole, pulsar, spiral galaxy, pair of stars, galaxy collision, solar system, supernova remnant and planetary nebula](https://raw.githubusercontent.com/josarthas/alondra/main/docs/portada.jpg)
 
-Eight real objects drawn by the library from their data. They are recreations, not photographs.
+Eight real objects drawn by the library from their data. They are recreations, not photographs. **[Try it on the demo page](https://josarthas.github.io/alondra/)**: 36 real objects with data you can change.
 
 Version 0.5.0. Not published on npm yet. [Español](README.md)
 
