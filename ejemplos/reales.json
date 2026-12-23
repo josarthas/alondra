@@ -1,0 +1,481 @@
+{
+ "recuperado": "2026-12-18",
+ "nota": "Valores publicados por las fuentes indicadas, sin ajustes a mano. Unos son mediciones y otros salen de modelos: la fuente lo aclara. Cada dato apunta a su fuente.",
+ "fuentes": {
+  "iau": {
+   "texto": "IAU 2015 B3",
+   "url": "https://arxiv.org/abs/1510.07674"
+  },
+  "davis": {
+   "texto": "Davis et al. 2011",
+   "url": "https://arxiv.org/abs/1010.3790"
+  },
+  "bond": {
+   "texto": "Bond et al. 2017",
+   "url": "https://arxiv.org/abs/1703.10625"
+  },
+  "levesque": {
+   "texto": "Levesque, Massey 2020",
+   "url": "https://arxiv.org/abs/2002.10463"
+  },
+  "joyce": {
+   "texto": "Joyce et al. 2020",
+   "url": "https://arxiv.org/abs/2006.09837"
+  },
+  "cyg-masa": {
+   "texto": "Miller-Jones et al. 2021",
+   "url": "https://arxiv.org/abs/2102.09091"
+  },
+  "cyg-espin": {
+   "texto": "Zhao et al. 2021",
+   "url": "https://arxiv.org/abs/2102.09093"
+  },
+  "eht-m87": {
+   "texto": "EHT 2019, VI",
+   "url": "https://arxiv.org/abs/1906.11243"
+  },
+  "bh1": {
+   "texto": "El-Badry et al. 2022",
+   "url": "https://arxiv.org/abs/2209.06833"
+  },
+  "gravity-3c273": {
+   "texto": "GRAVITY 2018",
+   "url": "https://arxiv.org/abs/1811.11195"
+  },
+  "atnf": {
+   "texto": "ATNF Pulsar Catalogue 2.6.0",
+   "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+  },
+  "mcgill": {
+   "texto": "McGill Magnetar Catalog",
+   "url": "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html"
+  },
+  "eri-b": {
+   "texto": "Bond et al. 2017, 40 Eri B",
+   "url": "https://arxiv.org/abs/1709.00478"
+  },
+  "luh-t": {
+   "texto": "Faherty et al. 2014",
+   "url": "https://arxiv.org/abs/1406.1518"
+  },
+  "luh-masa": {
+   "texto": "Lazorenko, Sahlmann 2018",
+   "url": "https://arxiv.org/abs/1808.07835"
+  },
+  "twhya": {
+   "texto": "Andrews et al. 2016",
+   "url": "https://arxiv.org/abs/1603.09352"
+  },
+  "gaia4": {
+   "texto": "Gaia DR4",
+   "url": "https://gea.esac.esa.int/archive/"
+  },
+  "mira": {
+   "texto": "Woodruff et al. 2004",
+   "url": "https://arxiv.org/abs/astro-ph/0404248"
+  },
+  "algol": {
+   "texto": "Baron et al. 2012",
+   "url": "https://arxiv.org/abs/1205.0754"
+  },
+  "sscyg": {
+   "texto": "Bitner et al. 2007",
+   "url": "https://arxiv.org/abs/astro-ph/0703087"
+  },
+  "vfts": {
+   "texto": "Almeida et al. 2015",
+   "url": "https://arxiv.org/abs/1509.08940"
+  },
+  "tcrb": {
+   "texto": "Hinkle et al. 2025",
+   "url": "https://arxiv.org/abs/2502.20664"
+  },
+  "tycho": {
+   "texto": "Williams et al. 2017",
+   "url": "https://arxiv.org/abs/1705.05405"
+  },
+  "87a-anillo": {
+   "texto": "Panagia 2003",
+   "url": "https://arxiv.org/abs/astro-ph/0309416"
+  },
+  "87a-choque": {
+   "texto": "Cendes et al. 2018",
+   "url": "https://arxiv.org/abs/1809.02364"
+  },
+  "achernar": {
+   "texto": "Kervella et al. 2022",
+   "url": "https://arxiv.org/abs/2209.07537"
+  },
+  "hip2": {
+   "texto": "Hipparcos (ESA)",
+   "url": "https://gea.esac.esa.int/archive/"
+  },
+  "m57": {
+   "texto": "Wesson et al. 2024",
+   "url": "https://arxiv.org/abs/2308.09027"
+  },
+  "gw15": {
+   "texto": "LIGO, Virgo 2016",
+   "url": "https://arxiv.org/abs/1602.03837"
+  },
+  "gw17": {
+   "texto": "LIGO, Virgo 2017",
+   "url": "https://arxiv.org/abs/1710.05832"
+  },
+  "gw17-luz": {
+   "texto": "Cowperthwaite et al. 2017",
+   "url": "https://arxiv.org/abs/1710.05840"
+  },
+  "jpl-elementos": {
+   "texto": "JPL, elementos aproximados J2000",
+   "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+  },
+  "jpl-fisicos": {
+   "texto": "JPL, parámetros físicos de los planetas",
+   "url": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+  },
+  "agol": {
+   "texto": "Agol et al. 2021",
+   "url": "https://arxiv.org/abs/2010.01074"
+  },
+  "gillessen": {
+   "texto": "Gillessen et al. 2017",
+   "url": "https://arxiv.org/abs/1611.09144"
+  },
+  "baumgardt": {
+   "texto": "Baumgardt, catálogo de cúmulos globulares",
+   "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+  },
+  "bhg": {
+   "texto": "Bland-Hawthorn, Gerhard 2016",
+   "url": "https://arxiv.org/abs/1602.07702"
+  },
+  "reid": {
+   "texto": "Reid et al. 2019",
+   "url": "https://arxiv.org/abs/1910.03357"
+  },
+  "leroy": {
+   "texto": "Leroy et al. 2021",
+   "url": "https://arxiv.org/abs/2104.07739"
+  },
+  "lang": {
+   "texto": "Lang et al. 2020",
+   "url": "https://arxiv.org/abs/2005.11709"
+  },
+  "diaz-garcia": {
+   "texto": "Díaz-García et al. 2019",
+   "url": "https://arxiv.org/abs/1908.04246"
+  },
+  "privon": {
+   "texto": "Privon et al. 2013",
+   "url": "https://arxiv.org/abs/1305.5865"
+  },
+  "vdmarel": {
+   "texto": "van der Marel et al. 2012",
+   "url": "https://arxiv.org/abs/1205.6865"
+  },
+  "hammerstein": {
+   "texto": "Hammerstein et al. 2023",
+   "url": "https://arxiv.org/abs/2203.01461"
+  }
+ },
+ "objetos": [
+  {
+   "id": "sol",
+   "nombre": { "es": "Sol", "en": "Sun" },
+   "tipo": "estrella",
+   "datos": { "teff_k": 5772, "logg_cgs": 4.438, "radio_rsol": 1, "masa_msol": 1, "luminosidad_lsol": 1 },
+   "fuentes": { "teff_k": "iau", "logg_cgs": "iau", "radio_rsol": "iau", "masa_msol": "iau", "luminosidad_lsol": "iau" }
+  },
+  {
+   "id": "sirio",
+   "nombre": { "es": "Sirio", "en": "Sirius" },
+   "tipo": "estrella",
+   "datos": { "teff_k": 9845, "radio_rsol": 1.713, "luminosidad_lsol": 24.7, "masa_msol": 2.063 },
+   "fuentes": { "teff_k": "davis", "radio_rsol": "davis", "luminosidad_lsol": "davis", "masa_msol": "bond" }
+  },
+  {
+   "id": "betelgeuse",
+   "nombre": { "es": "Betelgeuse", "en": "Betelgeuse" },
+   "tipo": "estrella",
+   "datos": { "teff_k": 3600, "logg_cgs": 0, "radio_rsol": 764 },
+   "fuentes": { "teff_k": "levesque", "logg_cgs": "levesque", "radio_rsol": "joyce" }
+  },
+  {
+   "id": "cygnus-x1",
+   "nombre": { "es": "Cygnus X-1", "en": "Cygnus X-1" },
+   "tipo": "agujero",
+   "datos": { "masa_msol": 21.2, "distancia_pc": 2220, "espin_min": 0.9985 },
+   "fuentes": { "masa_msol": "cyg-masa", "distancia_pc": "cyg-masa", "espin_min": "cyg-espin" }
+  },
+  {
+   "id": "m87",
+   "nombre": { "es": "M87*", "en": "M87*" },
+   "tipo": "agujero",
+   "datos": { "masa_msol": 6500000000, "distancia_pc": 16800000, "anillo_uas": 42 },
+   "fuentes": { "masa_msol": "eht-m87", "distancia_pc": "eht-m87", "anillo_uas": "eht-m87" }
+  },
+  {
+   "id": "gaia-bh1",
+   "nombre": { "es": "Gaia BH1", "en": "Gaia BH1" },
+   "tipo": "agujero",
+   "datos": { "masa_msol": 9.62, "distancia_pc": 480, "periodo_orbital_d": 185.6 },
+   "fuentes": { "masa_msol": "bh1", "distancia_pc": "bh1", "periodo_orbital_d": "bh1" }
+  },
+  {
+   "id": "3c-273",
+   "nombre": { "es": "3C 273", "en": "3C 273" },
+   "tipo": "cuasar",
+   "datos": { "masa_msol": 300000000, "distancia_pc": 550000000 },
+   "fuentes": { "masa_msol": "gravity-3c273", "distancia_pc": "gravity-3c273" }
+  },
+  {
+   "id": "cangrejo",
+   "nombre": { "es": "Púlsar del Cangrejo", "en": "Crab pulsar" },
+   "tipo": "pulsar",
+   "datos": { "frecuencia_hz": 29.946923, "frecuencia_derivada": -3.77535e-10, "paralaje_mas": 0.53 },
+   "fuentes": { "frecuencia_hz": "atnf", "frecuencia_derivada": "atnf", "paralaje_mas": "atnf" }
+  },
+  {
+   "id": "sgr-1806-20",
+   "nombre": { "es": "SGR 1806−20", "en": "SGR 1806−20" },
+   "tipo": "magnetar",
+   "datos": { "periodo_s": 7.54773, "periodo_derivada": 4.95e-10, "campo_g": 1960000000000000, "edad_anios": 242, "distancia_pc": 8700 },
+   "fuentes": { "periodo_s": "mcgill", "periodo_derivada": "mcgill", "campo_g": "mcgill", "edad_anios": "mcgill", "distancia_pc": "mcgill" }
+  },
+  {
+   "id": "40-eridani-b",
+   "nombre": { "es": "40 Eridani B", "en": "40 Eridani B" },
+   "tipo": "enana",
+   "datos": { "teff_k": 17200, "radio_rsol": 0.01308, "masa_msol": 0.573, "paralaje_mas": 200.62 },
+   "fuentes": { "teff_k": "eri-b", "radio_rsol": "eri-b", "masa_msol": "eri-b", "paralaje_mas": "eri-b" }
+  },
+  {
+   "id": "luhman-16-b",
+   "nombre": { "es": "Luhman 16 B", "en": "Luhman 16 B" },
+   "tipo": "marron",
+   "datos": { "teff_k": 1280, "paralaje_mas": 501.557 },
+   "fuentes": { "teff_k": "luh-t", "paralaje_mas": "luh-masa" }
+  },
+  {
+   "id": "tw-hydrae",
+   "nombre": { "es": "TW Hydrae", "en": "TW Hydrae" },
+   "tipo": "joven",
+   "datos": { "disco_ua": 60, "paralaje_mas": 16.561235 },
+   "fuentes": { "disco_ua": "twhya", "paralaje_mas": "gaia4" }
+  },
+  {
+   "id": "mira",
+   "nombre": { "es": "Mira", "en": "Mira" },
+   "tipo": "pulsante",
+   "datos": { "teff_min_k": 2918, "teff_max_k": 3192, "radio_min_rsol": 332, "radio_max_rsol": 402, "periodo_pulso_d": 332, "distancia_pc": 107 },
+   "fuentes": { "teff_min_k": "mira", "teff_max_k": "mira", "radio_min_rsol": "mira", "radio_max_rsol": "mira", "periodo_pulso_d": "mira", "distancia_pc": "mira" }
+  },
+  {
+   "id": "algol",
+   "nombre": { "es": "Algol", "en": "Algol" },
+   "tipo": "doble",
+   "datos": { "masa_msol": 3.17, "masa2_msol": 0.7, "radio_rsol": 2.73, "radio2_rsol": 3.48, "periodo_orbital_d": 2.867328, "paralaje_mas": 34.7 },
+   "fuentes": { "masa_msol": "algol", "masa2_msol": "algol", "radio_rsol": "algol", "radio2_rsol": "algol", "periodo_orbital_d": "algol", "paralaje_mas": "algol" }
+  },
+  {
+   "id": "ss-cygni",
+   "nombre": { "es": "SS Cygni", "en": "SS Cygni" },
+   "tipo": "doble", "subtipo": "transferencia",
+   "datos": { "masa_msol": 0.81, "masa2_msol": 0.55, "periodo_orbital_d": 0.27513, "paralaje_mas": 8.801259 },
+   "fuentes": { "masa_msol": "sscyg", "masa2_msol": "sscyg", "periodo_orbital_d": "sscyg", "paralaje_mas": "gaia4" }
+  },
+  {
+   "id": "vfts-352",
+   "nombre": { "es": "VFTS 352", "en": "VFTS 352" },
+   "tipo": "doble", "subtipo": "contacto",
+   "datos": { "teff_k": 42540, "teff2_k": 41120, "masa_msol": 28.63, "masa2_msol": 28.85, "periodo_orbital_d": 1.1241452, "distancia_pc": 50000 },
+   "fuentes": { "teff_k": "vfts", "teff2_k": "vfts", "masa_msol": "vfts", "masa2_msol": "vfts", "periodo_orbital_d": "vfts", "distancia_pc": "vfts" }
+  },
+  {
+   "id": "t-crb",
+   "nombre": { "es": "T Coronae Borealis", "en": "T Coronae Borealis" },
+   "tipo": "nova",
+   "datos": { "teff2_k": 3561, "masa_msol": 1.37, "masa2_msol": 0.69, "radio2_rsol": 63.5, "periodo_orbital_d": 227.5494, "paralaje_mas": 1.118159 },
+   "fuentes": { "teff2_k": "tcrb", "masa_msol": "tcrb", "masa2_msol": "tcrb", "radio2_rsol": "tcrb", "periodo_orbital_d": "tcrb", "paralaje_mas": "gaia4" }
+  },
+  {
+   "id": "tycho",
+   "nombre": { "es": "Supernova de Tycho", "en": "Tycho’s supernova" },
+   "tipo": "supernova",
+   "datos": { "clase": "Ia", "velocidad_kms": 4430, "radio_pc": 4.33, "distancia_pc": 3500 },
+   "fuentes": { "clase": "tycho", "velocidad_kms": "tycho", "radio_pc": "tycho", "distancia_pc": "tycho" }
+  },
+  {
+   "id": "sn-1987a",
+   "nombre": { "es": "SN 1987A", "en": "SN 1987A" },
+   "tipo": "supernova",
+   "datos": { "anillo_cm": 623000000000000000, "velocidad_kms": 3610, "distancia_pc": 51400 },
+   "fuentes": { "anillo_cm": "87a-anillo", "velocidad_kms": "87a-choque", "distancia_pc": "87a-anillo" }
+  },
+  {
+   "id": "achernar",
+   "nombre": { "es": "Achernar", "en": "Achernar" },
+   "tipo": "extrema",
+   "datos": { "teff_k": 15539, "radio_rsol": 9.16, "achatamiento": 1.35, "masa_msol": 6, "paralaje_mas": 23.39 },
+   "fuentes": { "teff_k": "achernar", "radio_rsol": "achernar", "achatamiento": "achernar", "masa_msol": "achernar", "paralaje_mas": "hip2" }
+  },
+  {
+   "id": "m57",
+   "nombre": { "es": "Nebulosa del Anillo", "en": "Ring Nebula" },
+   "tipo": "planetaria",
+   "datos": { "teff_k": 135000, "luminosidad_lsol": 310, "radio_arcmin": 2, "paralaje_mas": 1.21252 },
+   "fuentes": { "teff_k": "m57", "luminosidad_lsol": "m57", "radio_arcmin": "m57", "paralaje_mas": "gaia4" }
+  },
+  {
+   "id": "gw150914",
+   "nombre": { "es": "GW150914", "en": "GW150914" },
+   "tipo": "fusion",
+   "datos": { "masa_msol": 36, "masa2_msol": 29, "masa_final_msol": 62, "corrimiento": 0.09, "distancia_pc": 410000000 },
+   "fuentes": { "masa_msol": "gw15", "masa2_msol": "gw15", "masa_final_msol": "gw15", "corrimiento": "gw15", "distancia_pc": "gw15" }
+  },
+  {
+   "id": "gw170817",
+   "nombre": { "es": "GW170817", "en": "GW170817" },
+   "tipo": "fusion",
+   "datos": { "masa_total_msol": 2.74, "pico_erg_s": 5e+41, "velocidad_kms": 90000, "distancia_pc": 40000000 },
+   "fuentes": { "masa_total_msol": "gw17", "pico_erg_s": "gw17-luz", "velocidad_kms": "gw17-luz", "distancia_pc": "gw17" }
+  },
+  {
+   "id": "sistema-solar",
+   "tipo": "sistema",
+   "nombre": { "es": "Sistema solar", "en": "Solar System" },
+   "datos": { "cinturon_min_ua": 2.065, "cinturon_max_ua": 3.278 },
+   "fuentes": { "cuerpos": "jpl-elementos", "masas": "jpl-fisicos", "cinturon_min_ua": "jpl-elementos", "cinturon_max_ua": "jpl-elementos" },
+   "cuerpos": [
+    { "id": "sol", "nombre": { "es": "Sol", "en": "Sun" }, "tipo": "estrella", "masa_msol": 1, "radio_rsol": 1, "teff_k": 5772 },
+    { "id": "mercurio", "nombre": { "es": "Mercurio", "en": "Mercury" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 0.0552735, "radio_km": 2439.4, "semieje_ua": 0.38709927, "excentricidad": 0.20563593, "inclinacion_gr": 7.00497902, "nodo_gr": 48.33076593, "periastro_gr": 29.12703, "anomalia_gr": 174.7925 },
+    { "id": "venus", "nombre": { "es": "Venus", "en": "Venus" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 0.814999, "radio_km": 6051.8, "semieje_ua": 0.72333566, "excentricidad": 0.00677672, "inclinacion_gr": 3.39467605, "nodo_gr": 76.67984255, "periastro_gr": 54.92262, "anomalia_gr": 50.37663 },
+    { "id": "tierra", "nombre": { "es": "Tierra", "en": "Earth" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 1, "radio_km": 6371.0084, "semieje_ua": 1.00000261, "excentricidad": 0.01671123, "inclinacion_gr": -1.531e-05, "nodo_gr": 0.0, "periastro_gr": 102.9377, "anomalia_gr": 357.5269 },
+    { "id": "marte", "nombre": { "es": "Marte", "en": "Mars" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 0.107447, "radio_km": 3389.5, "semieje_ua": 1.52371034, "excentricidad": 0.0933941, "inclinacion_gr": 1.84969142, "nodo_gr": 49.55953891, "periastro_gr": 286.4968, "anomalia_gr": 19.3902 },
+    { "id": "jupiter", "nombre": { "es": "Júpiter", "en": "Jupiter" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 317.828, "radio_km": 69911, "semieje_ua": 5.202887, "excentricidad": 0.04838624, "inclinacion_gr": 1.30439695, "nodo_gr": 100.47390909, "periastro_gr": 274.2546, "anomalia_gr": 19.66796 },
+    { "id": "saturno", "nombre": { "es": "Saturno", "en": "Saturn" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 95.1609, "radio_km": 58232, "semieje_ua": 9.53667594, "excentricidad": 0.05386179, "inclinacion_gr": 2.48599187, "nodo_gr": 113.66242448, "periastro_gr": 338.9365, "anomalia_gr": 317.3554 },
+    { "id": "urano", "nombre": { "es": "Urano", "en": "Uranus" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 14.5357, "radio_km": 25362, "semieje_ua": 19.18916464, "excentricidad": 0.04725744, "inclinacion_gr": 0.77263783, "nodo_gr": 74.01692503, "periastro_gr": 96.93735, "anomalia_gr": 142.2838 },
+    { "id": "neptuno", "nombre": { "es": "Neptuno", "en": "Neptune" }, "tipo": "planeta", "alrededor": "sol", "masa_mtierra": 17.1477, "radio_km": 24622, "semieje_ua": 30.06992276, "excentricidad": 0.00859048, "inclinacion_gr": 1.77004347, "nodo_gr": 131.78422574, "periastro_gr": 273.1805, "anomalia_gr": 259.9152 }
+   ],
+   "nota": "Posiciones del 1 de enero de 2000. La Tierra usa los elementos del baricentro Tierra-Luna. Los bordes del cinturón se calculan con las resonancias 4:1 y 2:1 con Júpiter; el Sol, con IAU 2015 B3."
+  },
+  {
+   "id": "trappist-1",
+   "tipo": "sistema",
+   "nombre": { "es": "TRAPPIST-1", "en": "TRAPPIST-1" },
+   "datos": {},
+   "fuentes": { "cuerpos": "agol" },
+   "cuerpos": [
+    { "id": "trappist-1", "nombre": { "es": "TRAPPIST-1", "en": "TRAPPIST-1" }, "tipo": "estrella", "masa_msol": 0.0898, "radio_rsol": 0.1192, "teff_k": 2566 },
+    { "id": "b", "nombre": { "es": "TRAPPIST-1 b", "en": "TRAPPIST-1 b" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 1.510826, "masa_mtierra": 1.374, "radio_rtierra": 1.116, "excentricidad": 0.00305, "periastro_gr": 134.7 },
+    { "id": "c", "nombre": { "es": "TRAPPIST-1 c", "en": "TRAPPIST-1 c" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 2.421937, "masa_mtierra": 1.308, "radio_rtierra": 1.097, "excentricidad": 0.00055, "periastro_gr": 1.042 },
+    { "id": "d", "nombre": { "es": "TRAPPIST-1 d", "en": "TRAPPIST-1 d" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 4.049219, "masa_mtierra": 0.388, "radio_rtierra": 0.788, "excentricidad": 0.00563, "periastro_gr": 151.7 },
+    { "id": "e", "nombre": { "es": "TRAPPIST-1 e", "en": "TRAPPIST-1 e" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 6.101013, "masa_mtierra": 0.692, "radio_rtierra": 0.92, "excentricidad": 0.00632, "periastro_gr": 313.2 },
+    { "id": "f", "nombre": { "es": "TRAPPIST-1 f", "en": "TRAPPIST-1 f" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 9.20754, "masa_mtierra": 1.039, "radio_rtierra": 1.045, "excentricidad": 0.00842, "periastro_gr": 183.5 },
+    { "id": "g", "nombre": { "es": "TRAPPIST-1 g", "en": "TRAPPIST-1 g" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 12.352446, "masa_mtierra": 1.321, "radio_rtierra": 1.129, "excentricidad": 0.00401, "periastro_gr": 18.62 },
+    { "id": "h", "nombre": { "es": "TRAPPIST-1 h", "en": "TRAPPIST-1 h" }, "tipo": "planeta", "alrededor": "trappist-1", "periodo_d": 18.772866, "masa_mtierra": 0.326, "radio_rtierra": 0.755, "excentricidad": 0.00365, "periastro_gr": 180.3 }
+   ],
+   "nota": "Excentricidad y argumento del periastro calculados con e cos ω y e sin ω. Las órbitas se suponen en un mismo plano."
+  },
+  {
+   "id": "estrellas-s",
+   "tipo": "sistema",
+   "nombre": { "es": "Estrellas S de Sagitario A*", "en": "S stars around Sagittarius A*" },
+   "datos": {},
+   "fuentes": { "cuerpos": "gillessen" },
+   "cuerpos": [
+    { "id": "sgr-a", "nombre": { "es": "Sagitario A*", "en": "Sagittarius A*" }, "tipo": "agujero", "masa_msol": 4.28e6 },
+    { "id": "s1", "nombre": { "es": "S1", "en": "S1" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 4950.0, "excentricidad": 0.556, "inclinacion_gr": 119.14, "nodo_gr": 342.04, "periastro_gr": 122.3, "anomalia_gr": 35.13253 },
+    { "id": "s2", "nombre": { "es": "S2", "en": "S2" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 1044.0, "excentricidad": 0.8839, "inclinacion_gr": 134.18, "nodo_gr": 226.94, "periastro_gr": 65.51, "anomalia_gr": 352.575 },
+    { "id": "s4", "nombre": { "es": "S4", "en": "S4" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 2970.0, "excentricidad": 0.3905, "inclinacion_gr": 80.33, "nodo_gr": 258.84, "periastro_gr": 290.8, "anomalia_gr": 283.3247 },
+    { "id": "s8", "nombre": { "es": "S8", "en": "S8" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 3367.0, "excentricidad": 0.8031, "inclinacion_gr": 74.37, "nodo_gr": 315.43, "periastro_gr": 346.7, "anomalia_gr": 133.1496 },
+    { "id": "s12", "nombre": { "es": "S12", "en": "S12" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 2485.0, "excentricidad": 0.8883, "inclinacion_gr": 33.56, "nodo_gr": 230.1, "periastro_gr": 317.9, "anomalia_gr": 136.9711 },
+    { "id": "s13", "nombre": { "es": "S13", "en": "S13" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 2197.0, "excentricidad": 0.425, "inclinacion_gr": 24.7, "nodo_gr": 74.5, "periastro_gr": 245.2, "anomalia_gr": 96.53878 },
+    { "id": "s14", "nombre": { "es": "S14", "en": "S14" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 2382.0, "excentricidad": 0.9761, "inclinacion_gr": 100.59, "nodo_gr": 226.38, "periastro_gr": 334.59, "anomalia_gr": 116.3978 },
+    { "id": "s29", "nombre": { "es": "S29", "en": "S29" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 3561.0, "excentricidad": 0.728, "inclinacion_gr": 105.8, "nodo_gr": 161.96, "periastro_gr": 346.5, "anomalia_gr": 331.6277 },
+    { "id": "s31", "nombre": { "es": "S31", "en": "S31" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 3736.0, "excentricidad": 0.5497, "inclinacion_gr": 109.03, "nodo_gr": 137.16, "periastro_gr": 308.0, "anomalia_gr": 359.7667 },
+    { "id": "s38", "nombre": { "es": "S38", "en": "S38" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 1178.0, "excentricidad": 0.8201, "inclinacion_gr": 171.1, "nodo_gr": 101.06, "periastro_gr": 17.99, "anomalia_gr": 277.6875 },
+    { "id": "s55", "nombre": { "es": "S55", "en": "S55" }, "tipo": "estrella", "alrededor": "sgr-a", "semieje_ua": 896.9, "excentricidad": 0.7209, "inclinacion_gr": 150.1, "nodo_gr": 325.5, "periastro_gr": 331.5, "anomalia_gr": 243.5625 }
+   ],
+   "nota": "Semiejes calculados con la distancia R0 = 8.32 kpc del mismo trabajo; posición calculada para 2018.0 con el paso por el pericentro y el periodo. Las masas de las estrellas no se conocen: se mueven sin atraer."
+  },
+  {
+   "id": "47-tucanae",
+   "tipo": "cumulo", "subtipo": "globular",
+   "nombre": { "es": "47 Tucanae", "en": "47 Tucanae" },
+   "datos": { "masa_msol": 853000.0, "radio_pc": 6.44, "distancia_pc": 4520.0 },
+   "fuentes": { "masa_msol": "baumgardt", "radio_pc": "baumgardt", "distancia_pc": "baumgardt" }
+  },
+  {
+   "id": "m13",
+   "tipo": "cumulo", "subtipo": "globular",
+   "nombre": { "es": "M13, cúmulo de Hércules", "en": "M13, Hercules Cluster" },
+   "datos": { "masa_msol": 484000.0, "radio_pc": 5.21, "distancia_pc": 7420.0 },
+   "fuentes": { "masa_msol": "baumgardt", "radio_pc": "baumgardt", "distancia_pc": "baumgardt" }
+  },
+  {
+   "id": "omega-centauri",
+   "tipo": "cumulo", "subtipo": "globular",
+   "nombre": { "es": "Omega Centauri", "en": "Omega Centauri" },
+   "datos": { "masa_msol": 3940000.0, "radio_pc": 10.42, "distancia_pc": 5430.0 },
+   "fuentes": { "masa_msol": "baumgardt", "radio_pc": "baumgardt", "distancia_pc": "baumgardt" }
+  },
+  {
+   "id": "via-lactea",
+   "tipo": "galaxia", "subtipo": "barrada",
+   "nombre": { "es": "Vía Láctea", "en": "Milky Way" },
+   "datos": { "escala_kpc": 2.6, "barra_kpc": 5.0, "rotacion_kms": 236, "brazos": 4, "paso_gr": 10 },
+   "fuentes": { "escala_kpc": "bhg", "barra_kpc": "bhg", "rotacion_kms": "reid", "brazos": "reid", "paso_gr": "reid" },
+   "nota": "Inclinación media de los cuatro brazos mayores, pesada por la longitud de cada tramo."
+  },
+  {
+   "id": "m74",
+   "tipo": "galaxia", "subtipo": "espiral",
+   "nombre": { "es": "M74", "en": "M74" },
+   "datos": { "escala_kpc": 2.9, "rotacion_kms": 137.0, "paso_gr": 18.3 },
+   "fuentes": { "escala_kpc": "leroy", "rotacion_kms": "lang", "paso_gr": "diaz-garcia" },
+   "nota": "Velocidad de giro: la asíntota del ajuste de la curva de rotación."
+  },
+  {
+   "id": "ngc-1300",
+   "tipo": "galaxia", "subtipo": "barrada",
+   "nombre": { "es": "NGC 1300", "en": "NGC 1300" },
+   "datos": { "escala_kpc": 3.7, "rotacion_kms": 152.6, "paso_gr": 14.7 },
+   "fuentes": { "escala_kpc": "leroy", "rotacion_kms": "lang", "paso_gr": "diaz-garcia" },
+   "nota": "Velocidad de giro: la asíntota del ajuste de la curva de rotación."
+  },
+  {
+   "id": "ratones",
+   "tipo": "colision",
+   "nombre": { "es": "Los Ratones", "en": "The Mice" },
+   "datos": { "masa_msol": 330000000000.0, "masa2_msol": 330000000000.0, "escala_kpc": 3.3, "escala2_kpc": 3.3, "rotacion_kms": 208, "rotacion2_kms": 208, "pericentro_kpc": 14.8, "excentricidad": 1, "inclinacion_gr": 15, "periastro_gr": 325, "inclinacion2_gr": 25, "periastro2_gr": 200, "tiempo_ma": 175 },
+   "fuentes": { "masa_msol": "privon", "masa2_msol": "privon", "escala_kpc": "privon", "escala2_kpc": "privon", "rotacion_kms": "privon", "rotacion2_kms": "privon", "pericentro_kpc": "privon", "excentricidad": "privon", "inclinacion_gr": "privon", "periastro_gr": "privon", "inclinacion2_gr": "privon", "periastro2_gr": "privon", "tiempo_ma": "privon" },
+   "nota": "Masa dinámica total de 6.6 × 10¹¹ masas solares repartida por igual. Ángulos de los discos y tiempo desde el pericentro, del modelo publicado."
+  },
+  {
+   "id": "antenas",
+   "tipo": "colision",
+   "nombre": { "es": "Las Antenas", "en": "The Antennae" },
+   "datos": { "masa_msol": 400000000000.0, "masa2_msol": 400000000000.0, "escala_kpc": 1.5, "escala2_kpc": 1.5, "rotacion_kms": 330, "rotacion2_kms": 330, "pericentro_kpc": 4.92, "excentricidad": 1, "inclinacion_gr": 65, "periastro_gr": 345, "inclinacion2_gr": 70, "periastro2_gr": 95, "tiempo_ma": 260 },
+   "fuentes": { "masa_msol": "privon", "masa2_msol": "privon", "escala_kpc": "privon", "escala2_kpc": "privon", "rotacion_kms": "privon", "rotacion2_kms": "privon", "pericentro_kpc": "privon", "excentricidad": "privon", "inclinacion_gr": "privon", "periastro_gr": "privon", "inclinacion2_gr": "privon", "periastro2_gr": "privon", "tiempo_ma": "privon" },
+   "nota": "Masa dinámica total de 8 × 10¹¹ masas solares repartida por igual. Pericentro calculado: p = 0.25 por la unidad de longitud de 19.7 kpc."
+  },
+  {
+   "id": "via-lactea-andromeda",
+   "tipo": "colision",
+   "nombre": { "es": "Vía Láctea y Andrómeda", "en": "Milky Way and Andromeda" },
+   "datos": { "masa_msol": 1500000000000.0, "masa2_msol": 1500000000000.0, "escala_kpc": 3.0, "escala2_kpc": 5.0, "rotacion_kms": 239, "rotacion2_kms": 250, "separacion_kpc": 770, "velocidad_radial_kms": -109.3, "velocidad_tangencial_kms": 27.7 },
+   "fuentes": { "masa_msol": "vdmarel", "masa2_msol": "vdmarel", "escala_kpc": "vdmarel", "escala2_kpc": "vdmarel", "rotacion_kms": "vdmarel", "rotacion2_kms": "vdmarel", "separacion_kpc": "vdmarel", "velocidad_radial_kms": "vdmarel", "velocidad_tangencial_kms": "vdmarel" },
+   "nota": "Modelo canónico del trabajo: masas viriales, distancia y velocidades de hoy. La Vía Láctea es la primera galaxia. Los discos se suponen en el plano de la órbita."
+  },
+  {
+   "id": "at2019qiz",
+   "tipo": "disrupcion",
+   "nombre": { "es": "AT2019qiz", "en": "AT2019qiz" },
+   "datos": { "masa_msol": 2040000.0, "masa2_msol": 3.0 },
+   "fuentes": { "masa_msol": "hammerstein", "masa2_msol": "hammerstein" },
+   "nota": "Masas del ajuste de MOSFiT: log M = 6.31 para el agujero."
+  }
+ ]
+}

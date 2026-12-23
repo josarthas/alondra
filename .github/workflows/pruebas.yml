@@ -1,0 +1,43 @@
+name: Pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sin-navegador:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      # Arma, compara con lo versionado y ejecuta las pruebas.
+      - run: npm test
+      - run: python3 scripts/fixtures.py --comprobar
+      - run: python3 scripts/fixtures_simulacion.py --comprobar
+  navegador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Dibuja por software: comprueba que todo compila y se ve, no la velocidad.
+      - run: npm run test:navegador
+        timeout-minutes: 20
+      - run: npm run sitio
+  paquete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # CommonJS, ESM, TypeScript y HTML, instalados en proyectos nuevos.
+      - run: npm run test:paquete
+        timeout-minutes: 15

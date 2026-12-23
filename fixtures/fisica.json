@@ -1,0 +1,1746 @@
+{
+  "version": 1,
+  "descripcion": "Casos de prueba de la física de Alondra calculados de forma independiente en Python para validar JS y Godot.",
+  "casos": [
+    {
+      "id": "completar_solar",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 5772,
+          "logg_cgs": 4.438,
+          "radio_rsol": 1
+        }
+      ],
+      "esperado": {
+        "ok": true,
+        "faltan": [],
+        "derivados": [],
+        "teff_k": 5772.0,
+        "logg_cgs": 4.438,
+        "radio_rsol": 1.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Datos completos sin derivaciones."
+    },
+    {
+      "id": "completar_deriva_radio",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 5772,
+          "logg_cgs": 4.0,
+          "luminosidad_lsol": 16
+        }
+      ],
+      "esperado": {
+        "ok": true,
+        "faltan": [],
+        "derivados": [
+          "radio_rsol"
+        ],
+        "teff_k": 5772.0,
+        "logg_cgs": 4.0,
+        "radio_rsol": 4.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Deriva el radio por Stefan-Boltzmann."
+    },
+    {
+      "id": "completar_deriva_gravedad",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 6000,
+          "radio_rsol": 2,
+          "masa_msol": 4
+        }
+      ],
+      "esperado": {
+        "ok": true,
+        "faltan": [],
+        "derivados": [
+          "logg_cgs"
+        ],
+        "teff_k": 6000.0,
+        "logg_cgs": 4.438,
+        "radio_rsol": 2.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Deriva log g a partir de masa y radio."
+    },
+    {
+      "id": "completar_deriva_ambos",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 2886,
+          "luminosidad_lsol": 1,
+          "masa_msol": 0.5
+        }
+      ],
+      "esperado": {
+        "ok": true,
+        "faltan": [],
+        "derivados": [
+          "radio_rsol",
+          "logg_cgs"
+        ],
+        "teff_k": 2886.0,
+        "logg_cgs": 2.9328500216800935,
+        "radio_rsol": 4.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Deriva radio y después gravedad superficial."
+    },
+    {
+      "id": "completar_logg_negativo",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 3500,
+          "logg_cgs": -0.5,
+          "radio_rsol": 300
+        }
+      ],
+      "esperado": {
+        "ok": true,
+        "faltan": [],
+        "derivados": [],
+        "teff_k": 3500.0,
+        "logg_cgs": -0.5,
+        "radio_rsol": 300.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Supergigante con log g negativo válido."
+    },
+    {
+      "id": "completar_sin_gravedad",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": 5000,
+          "radio_rsol": 1.5
+        }
+      ],
+      "esperado": {
+        "ok": false,
+        "faltan": [
+          "logg_cgs"
+        ],
+        "derivados": [],
+        "teff_k": 5000.0,
+        "logg_cgs": null,
+        "radio_rsol": 1.5
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Sin gravedad ni masa: ok = false y falta logg_cgs."
+    },
+    {
+      "id": "completar_sin_teff_con_lum",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "logg_cgs": 4.0,
+          "luminosidad_lsol": 10,
+          "masa_msol": 1
+        }
+      ],
+      "esperado": {
+        "ok": false,
+        "faltan": [
+          "teff_k",
+          "radio_rsol"
+        ],
+        "derivados": [],
+        "teff_k": null,
+        "logg_cgs": 4.0,
+        "radio_rsol": null
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Sin temperatura no puede derivar radio ni usar masa."
+    },
+    {
+      "id": "completar_no_positivos",
+      "funcion": "completar",
+      "entrada": [
+        {
+          "teff_k": -500,
+          "logg_cgs": 0,
+          "radio_rsol": 0
+        }
+      ],
+      "esperado": {
+        "ok": false,
+        "faltan": [
+          "teff_k",
+          "radio_rsol"
+        ],
+        "derivados": [],
+        "teff_k": null,
+        "logg_cgs": 0.0,
+        "radio_rsol": null
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "logg_cgs = 0 es válido; teff_k <= 0 y radio_rsol <= 0 se descartan."
+    },
+    {
+      "id": "completar_nulo",
+      "funcion": "completar",
+      "entrada": [
+        null
+      ],
+      "esperado": {
+        "ok": false,
+        "faltan": [
+          "teff_k",
+          "logg_cgs",
+          "radio_rsol"
+        ],
+        "derivados": [],
+        "teff_k": null,
+        "logg_cgs": null,
+        "radio_rsol": null
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Entrada nula devuelve los tres campos faltantes."
+    },
+    {
+      "id": "granulos_sol",
+      "funcion": "granulos",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 5772,
+          "logg_cgs": 4.438,
+          "radio_rsol": 1
+        }
+      ],
+      "esperado": 1000.0,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Referencia solar: 1000 gránulos."
+    },
+    {
+      "id": "granulos_radio_doble",
+      "funcion": "granulos",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 5772,
+          "logg_cgs": 4.438,
+          "radio_rsol": 2
+        }
+      ],
+      "esperado": 2000.0,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Escala lineal con el radio estelar."
+    },
+    {
+      "id": "granulos_gigante_baja_g",
+      "funcion": "granulos",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 4000,
+          "logg_cgs": 1.438,
+          "radio_rsol": 50
+        }
+      ],
+      "esperado": 72.15,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Gigante fría con pocas celdas convectivas."
+    },
+    {
+      "id": "granulos_enana_densa",
+      "funcion": "granulos",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 3000,
+          "logg_cgs": 5.438,
+          "radio_rsol": 0.2
+        }
+      ],
+      "esperado": 3848.0,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Enana fría de alta gravedad."
+    },
+    {
+      "id": "granulos_sin_radio",
+      "funcion": "granulos",
+      "entrada": [
+        {
+          "ok": false,
+          "teff_k": 5772,
+          "logg_cgs": 4.438,
+          "radio_rsol": null
+        }
+      ],
+      "esperado": 0.0,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Dato faltante devuelve 0."
+    },
+    {
+      "id": "granulos_nulo",
+      "funcion": "granulos",
+      "entrada": [
+        null
+      ],
+      "esperado": 0.0,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Entrada nula devuelve 0."
+    },
+    {
+      "id": "atmosfera_corona_solar",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 5772,
+          "logg_cgs": 4.438,
+          "radio_rsol": 1
+        }
+      ],
+      "esperado": "corona",
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Estrella tipo solar tiene corona."
+    },
+    {
+      "id": "atmosfera_envoltura_gigante",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 4000,
+          "logg_cgs": 2.0,
+          "radio_rsol": 30
+        }
+      ],
+      "esperado": "envoltura",
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Gigante fría bajo la línea de Linsky-Haisch."
+    },
+    {
+      "id": "atmosfera_frontera_4600k",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 4600,
+          "logg_cgs": 3.4,
+          "radio_rsol": 10
+        }
+      ],
+      "esperado": "corona",
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "En 4600 K exactos la desigualdad es estricta y conserva corona."
+    },
+    {
+      "id": "atmosfera_caliente_ninguna",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 12000,
+          "logg_cgs": 4.0,
+          "radio_rsol": 3
+        }
+      ],
+      "esperado": "ninguna",
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Estrella caliente sin envoltura convectiva."
+    },
+    {
+      "id": "atmosfera_frontera_8100k",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": true,
+          "teff_k": 8100,
+          "logg_cgs": 4.0,
+          "radio_rsol": 2
+        }
+      ],
+      "esperado": "corona",
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "En 8100 K exactos conserva corona."
+    },
+    {
+      "id": "atmosfera_incompleta",
+      "funcion": "atmosfera",
+      "entrada": [
+        {
+          "ok": false,
+          "teff_k": 5772,
+          "logg_cgs": null,
+          "radio_rsol": 1
+        }
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Estrella incompleta devuelve null."
+    },
+    {
+      "id": "color_extrema_500k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        500
+      ],
+      "esperado": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Cuerpo negro muy frío dominado por el canal rojo."
+    },
+    {
+      "id": "color_fria_1500k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        1500
+      ],
+      "esperado": [
+        1.0,
+        0.14155977127667196,
+        0.0
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Enana o gigante muy fría, rojo intenso."
+    },
+    {
+      "id": "color_naranja_3500k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        3500
+      ],
+      "esperado": [
+        1.0,
+        0.5758898889161757,
+        0.26063497365008736
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Estrella fría tipo M/K."
+    },
+    {
+      "id": "color_solar_5772k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        5772
+      ],
+      "esperado": [
+        1.0,
+        0.8793368427333627,
+        0.8219568280569383
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Temperatura efectiva del Sol."
+    },
+    {
+      "id": "color_blanca_6500k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        6500
+      ],
+      "esperado": [
+        1.0,
+        0.9447762580802714,
+        0.9933723752911925
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Estrella cercana al punto blanco D65."
+    },
+    {
+      "id": "color_caliente_30000k",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        30000
+      ],
+      "esperado": [
+        0.3625378721437078,
+        0.49714826862748945,
+        1.0
+      ],
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 1e-06
+      },
+      "clase": "numerico",
+      "nota": "Estrella O/B azulada."
+    },
+    {
+      "id": "color_cero",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        0
+      ],
+      "esperado": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Temperatura cero devuelve negro."
+    },
+    {
+      "id": "color_negativa",
+      "funcion": "colorTemperatura",
+      "entrada": [
+        -2000
+      ],
+      "esperado": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Temperatura negativa devuelve negro."
+    },
+    {
+      "id": "derivar_pulsar_periodo",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "periodo_s": 0.5,
+          "periodo_derivada": 2e-15
+        },
+        "pulsar"
+      ],
+      "esperado": {
+        "campo_g": 1011928851253.8813,
+        "edad_anios": 3961010.976753618,
+        "frenado_erg_s": 6.3165468166971884e+32
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Púlsar dado por periodo y su derivada."
+    },
+    {
+      "id": "derivar_pulsar_frecuencia",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "frecuencia_hz": 20,
+          "frecuencia_derivada": -4e-12
+        },
+        "pulsar"
+      ],
+      "esperado": {
+        "periodo_s": 0.05,
+        "campo_g": 715541752799.9327,
+        "edad_anios": 79220.21953507238,
+        "frenado_erg_s": 3.1582734083485934e+36
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Púlsar dado por frecuencia y derivada negativa."
+    },
+    {
+      "id": "derivar_respeta_medidos",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "periodo_s": 1.0,
+          "periodo_derivada": 1e-14,
+          "campo_g": 5000000000000.0,
+          "edad_anios": 1000000.0,
+          "distancia_pc": 500,
+          "paralaje_mas": 2.0
+        },
+        "pulsar"
+      ],
+      "esperado": {
+        "frenado_erg_s": 3.9478417604357426e+32
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "No sobrescribe campo, edad ni distancia ya medidos."
+    },
+    {
+      "id": "derivar_paralaje_y_diametro",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "paralaje_mas": 100,
+          "diametro_mas": 2.0
+        },
+        "enana"
+      ],
+      "esperado": {
+        "distancia_pc": 10.0,
+        "radio_rsol": 2.1503215721796125
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Distancia por paralaje y radio angular en radios solares."
+    },
+    {
+      "id": "derivar_enana_gravedad",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "masa_msol": 1.0,
+          "radio_km": 6957
+        },
+        "enana"
+      ],
+      "esperado": {
+        "gravedad_tierras": 279400.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Enana blanca: calcula gravedad en g terrestres y no horizonte."
+    },
+    {
+      "id": "derivar_agujero_horizonte",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "masa_msol": 100
+        },
+        "agujero"
+      ],
+      "esperado": {
+        "horizonte_km": 295.325
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Radio de Schwarzschild de un agujero negro."
+    },
+    {
+      "id": "derivar_doble_separacion",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "masa_msol": 2.0,
+          "masa2_msol": 1.0,
+          "periodo_orbital_d": 365.25
+        },
+        "doble"
+      ],
+      "esperado": {
+        "separacion_rsol": 310.1298096023426
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Separación orbital para binaria; sin horizonte."
+    },
+    {
+      "id": "derivar_supernova_angular_pico",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "distancia_pc": 1000,
+          "radio_arcmin": 5.0,
+          "pico_erg_s": 3.828e+42
+        },
+        "supernova"
+      ],
+      "esperado": {
+        "pico_lsol": 999999999.9999999,
+        "radio_pc": 1.45444206890373
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Radio físico en pc y luminosidad pico en L_sol."
+    },
+    {
+      "id": "derivar_supernova_expansion",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "expansion_pct": 0.5,
+          "velocidad_kms": 5000
+        },
+        "supernova"
+      ],
+      "esperado": {
+        "radio_pc": 1.0227121589112227
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Radio en pc a partir de expansión anual y velocidad."
+    },
+    {
+      "id": "derivar_no_inventa_faltantes",
+      "funcion": "derivar",
+      "entrada": [
+        {
+          "masa_msol": 5,
+          "periodo_s": 2
+        },
+        "doble"
+      ],
+      "esperado": {},
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Sin masa2 ni periodo orbital ni frenado, devuelve objeto vacío."
+    },
+    {
+      "id": "derivar_nulo",
+      "funcion": "derivar",
+      "entrada": [
+        null
+      ],
+      "esperado": {},
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Entrada nula devuelve objeto vacío."
+    },
+    {
+      "id": "giro_cero",
+      "funcion": "giro",
+      "entrada": [
+        0
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo cero devuelve null."
+    },
+    {
+      "id": "giro_negativo",
+      "funcion": "giro",
+      "entrada": [
+        -5
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo negativo devuelve null."
+    },
+    {
+      "id": "giro_nulo",
+      "funcion": "giro",
+      "entrada": [
+        null
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo nulo devuelve null."
+    },
+    {
+      "id": "giro_milisegundos",
+      "funcion": "giro",
+      "entrada": [
+        0.024
+      ],
+      "esperado": {
+        "segundos": 2.4,
+        "factor": 100.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo corto (< 1.2 s) se ralentiza a 2.4 s por vuelta."
+    },
+    {
+      "id": "giro_frontera_min",
+      "funcion": "giro",
+      "entrada": [
+        1.2
+      ],
+      "esperado": {
+        "segundos": 1.2,
+        "factor": 1.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Justo en 1.2 s mantiene escala 1:1."
+    },
+    {
+      "id": "giro_normal",
+      "funcion": "giro",
+      "entrada": [
+        15
+      ],
+      "esperado": {
+        "segundos": 15.0,
+        "factor": 1.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo intermedio mantiene escala 1:1."
+    },
+    {
+      "id": "giro_frontera_max",
+      "funcion": "giro",
+      "entrada": [
+        60
+      ],
+      "esperado": {
+        "segundos": 60.0,
+        "factor": 1.0
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Justo en 60 s mantiene escala 1:1."
+    },
+    {
+      "id": "giro_lento",
+      "funcion": "giro",
+      "entrada": [
+        120
+      ],
+      "esperado": {
+        "segundos": 24.0,
+        "factor": 0.2
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo largo (> 60 s) se acelera a 24 s por vuelta."
+    },
+    {
+      "id": "separacion_sol_tierra",
+      "funcion": "separacion",
+      "entrada": [
+        1,
+        365.25
+      ],
+      "esperado": 215.032,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "1 M_sol y 1 año juliano equivalen a 1 UA en radios solares."
+    },
+    {
+      "id": "separacion_octuple_masa",
+      "funcion": "separacion",
+      "entrada": [
+        8,
+        365.25
+      ],
+      "esperado": 430.064,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Escala con la raíz cúbica de la masa total."
+    },
+    {
+      "id": "separacion_orbita_corta",
+      "funcion": "separacion",
+      "entrada": [
+        2,
+        0.5
+      ],
+      "esperado": 3.340152374273438,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Binaria muy cerrada con periodo de medio día."
+    },
+    {
+      "id": "separacion_orbita_larga",
+      "funcion": "separacion",
+      "entrada": [
+        1.5,
+        3652.5
+      ],
+      "esperado": 1142.527987242376,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Binaria amplia con periodo de 10 años julianos."
+    },
+    {
+      "id": "roche_masas_iguales",
+      "funcion": "roche",
+      "entrada": [
+        1,
+        1
+      ],
+      "esperado": {
+        "m1": 0.5,
+        "m2": 0.5,
+        "l1": 0.0,
+        "potencial1": 2.0,
+        "potencial2": 1.7283981120430765
+      },
+      "tolerancia": {
+        "relativa": 1e-11,
+        "absoluta": 1e-11
+      },
+      "clase": "numerico",
+      "nota": "Masas iguales: simetría exacta con L1 en x = 0 y potencial1 = 2."
+    },
+    {
+      "id": "roche_razon_3_a_1",
+      "funcion": "roche",
+      "entrada": [
+        3,
+        1
+      ],
+      "esperado": {
+        "m1": 0.75,
+        "m2": 0.25,
+        "l1": 0.3607434283670166,
+        "potencial1": 1.9353294014397182,
+        "potencial2": 1.7805970281147427
+      },
+      "tolerancia": {
+        "relativa": 1e-11,
+        "absoluta": 1e-11
+      },
+      "clase": "numerico",
+      "nota": "Primaria más masiva; L2 en el lado positivo."
+    },
+    {
+      "id": "roche_secundaria_masiva",
+      "funcion": "roche",
+      "entrada": [
+        1,
+        4
+      ],
+      "esperado": {
+        "m1": 0.2,
+        "m2": 0.8,
+        "l1": -0.43807595853836606,
+        "potencial1": 1.9023266381531851,
+        "potencial2": 1.7761966664255882
+      },
+      "tolerancia": {
+        "relativa": 1e-11,
+        "absoluta": 1e-11
+      },
+      "clase": "numerico",
+      "nota": "Secundaria más masiva; L2 cambia al lado negativo."
+    },
+    {
+      "id": "roche_extremo_20_a_1",
+      "funcion": "roche",
+      "entrada": [
+        20,
+        1
+      ],
+      "esperado": {
+        "m1": 0.9523809523809523,
+        "m2": 0.04761904761904767,
+        "l1": 0.7211263683241483,
+        "potencial1": 1.704804662578123,
+        "potencial2": 1.6733468710031896
+      },
+      "tolerancia": {
+        "relativa": 1e-11,
+        "absoluta": 1e-11
+      },
+      "clase": "numerico",
+      "nota": "Razón de masas extrema 20:1."
+    },
+    {
+      "id": "roche_extremo_100_a_1",
+      "funcion": "roche",
+      "entrada": [
+        100,
+        1
+      ],
+      "esperado": {
+        "m1": 0.9900990099009901,
+        "m2": 0.00990099009900991,
+        "l1": 0.8486240967178641,
+        "potencial1": 1.5833212676704882,
+        "potencial2": 1.5767262060738614
+      },
+      "tolerancia": {
+        "relativa": 1e-11,
+        "absoluta": 1e-11
+      },
+      "clase": "numerico",
+      "nota": "Razón de masas extrema 100:1."
+    },
+    {
+      "id": "lobulo_masas_iguales",
+      "funcion": "lobulo",
+      "entrada": [
+        1,
+        1
+      ],
+      "esperado": 0.3789205183804563,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Fórmula de Eggleton para razón de masas unitaria."
+    },
+    {
+      "id": "lobulo_secundaria_menor",
+      "funcion": "lobulo",
+      "entrada": [
+        10,
+        1
+      ],
+      "esperado": 0.20677292414284862,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Componente 2 diez veces menos masiva que la 1."
+    },
+    {
+      "id": "lobulo_secundaria_mayor",
+      "funcion": "lobulo",
+      "entrada": [
+        1,
+        10
+      ],
+      "esperado": 0.5781687303325036,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Componente 2 diez veces más masiva que la 1."
+    },
+    {
+      "id": "lobulo_extremo_pequeno",
+      "funcion": "lobulo",
+      "entrada": [
+        1000,
+        1
+      ],
+      "esperado": 0.048366314317713016,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Razón extrema 1:1000."
+    },
+    {
+      "id": "lobulo_extremo_grande",
+      "funcion": "lobulo",
+      "entrada": [
+        1,
+        1000
+      ],
+      "esperado": 0.7852828975364651,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Razón extrema 1000:1."
+    },
+    {
+      "id": "periodo_sol_tierra",
+      "funcion": "periodoOrbital",
+      "entrada": [
+        1,
+        215.032
+      ],
+      "esperado": 365.25,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Una masa solar y una UA dan un año juliano."
+    },
+    {
+      "id": "periodo_octuple_masa",
+      "funcion": "periodoOrbital",
+      "entrada": [
+        8,
+        215.032
+      ],
+      "esperado": 129.13537591419325,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "A separación fija, el periodo escala con la inversa de la raíz de la masa total."
+    },
+    {
+      "id": "periodo_orbita_corta",
+      "funcion": "periodoOrbital",
+      "entrada": [
+        3.87,
+        4.2
+      ],
+      "esperado": 0.5068203404138332,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Binaria de corta separación y periodo menor a un día."
+    },
+    {
+      "id": "periodo_orbita_larga",
+      "funcion": "periodoOrbital",
+      "entrada": [
+        1.5,
+        1000
+      ],
+      "esperado": 2990.8177789575393,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Binaria amplia con periodo de varios años."
+    },
+    {
+      "id": "superficie_iguales_pequena",
+      "funcion": "superficie",
+      "entrada": [
+        1,
+        1,
+        0.05
+      ],
+      "esperado": 10.625833389194359,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Masas iguales y radio muy pequeño frente a la separación."
+    },
+    {
+      "id": "superficie_iguales_cerca_lobulo",
+      "funcion": "superficie",
+      "entrada": [
+        1,
+        1,
+        0.34
+      ],
+      "esperado": 2.1389474560139323,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Masas iguales, cerca del 90 % del radio equivalente del lóbulo."
+    },
+    {
+      "id": "superficie_secundaria_ligera",
+      "funcion": "superficie",
+      "entrada": [
+        3.17,
+        0.7,
+        0.12
+      ],
+      "esperado": 2.666840017206053,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Secundaria menos masiva bien contenida en su lóbulo."
+    },
+    {
+      "id": "superficie_secundaria_cerca_lobulo",
+      "funcion": "superficie",
+      "entrada": [
+        3.17,
+        0.7,
+        0.23
+      ],
+      "esperado": 1.9624168736452114,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Secundaria menos masiva cerca del 90 % del lóbulo."
+    },
+    {
+      "id": "superficie_desborda_lobulo",
+      "funcion": "superficie",
+      "entrada": [
+        3.17,
+        0.7,
+        0.3
+      ],
+      "esperado": 1.887018612672692,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "El radio rebasa el lóbulo y el potencial se satura en L1."
+    },
+    {
+      "id": "superficie_razon_10_a_1",
+      "funcion": "superficie",
+      "entrada": [
+        10,
+        1,
+        0.185
+      ],
+      "esperado": 1.8280928329909973,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Secundaria diez veces menos masiva, cerca del 90 % del lóbulo."
+    },
+    {
+      "id": "superficie_razon_1_a_10",
+      "funcion": "superficie",
+      "entrada": [
+        1,
+        10,
+        0.52
+      ],
+      "esperado": 1.9391488035529008,
+      "tolerancia": {
+        "relativa": 0.002,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Secundaria diez veces más masiva, cerca del 90 % del lóbulo."
+    },
+    {
+      "id": "orbita_con_periodo_y_radios",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 3.17,
+          "masa2_msol": 0.7,
+          "periodo_orbital_d": 1.52,
+          "radio_rsol": 2.3,
+          "radio2_rsol": 0.7
+        }
+      ],
+      "esperado": {
+        "separacion_rsol": 8.734585992718339,
+        "periodo_orbital_d": 1.52,
+        "lobulo_rsol": 4.47386790486706,
+        "lobulo2_rsol": 2.259661627247248,
+        "orbital_kms": 52.58646061137379,
+        "orbital2_kms": 238.14154305436415,
+        "llenado": 0.5140965376956841,
+        "llenado2": 0.30978089443097284
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Periodo y dos radios positivos, con ambos llenados."
+    },
+    {
+      "id": "orbita_con_separacion_sin_radios",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 1,
+          "masa2_msol": 10,
+          "separacion_rsol": 18
+        }
+      ],
+      "esperado": {
+        "separacion_rsol": 18.0,
+        "periodo_orbital_d": 2.667153422209641,
+        "lobulo_rsol": 3.721912634571275,
+        "lobulo2_rsol": 10.407037145985065,
+        "orbital_kms": 310.3987409048546,
+        "orbital2_kms": 31.039874090485462
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Separación dada, sin llenados cuando faltan ambos radios."
+    },
+    {
+      "id": "orbita_prioriza_periodo",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 2,
+          "masa2_msol": 1,
+          "periodo_orbital_d": 5,
+          "separacion_rsol": 100,
+          "radio_rsol": 0,
+          "radio2_rsol": 2
+        }
+      ],
+      "esperado": {
+        "separacion_rsol": 17.747207714486564,
+        "periodo_orbital_d": 5.0,
+        "lobulo_rsol": 7.8088465987454825,
+        "lobulo2_rsol": 5.693093403919411,
+        "orbital_kms": 59.858647878967034,
+        "orbital2_kms": 119.71729575793407,
+        "llenado2": 0.3513028608705242
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "El periodo tiene prioridad y solo se calcula el llenado de la secundaria."
+    },
+    {
+      "id": "orbita_con_periodo_no_positivo",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 1,
+          "masa2_msol": 1,
+          "periodo_orbital_d": -1,
+          "separacion_rsol": 8,
+          "radio_rsol": 1
+        }
+      ],
+      "esperado": {
+        "separacion_rsol": 8.0,
+        "periodo_orbital_d": 1.853341991910977,
+        "lobulo_rsol": 3.0313641470436505,
+        "lobulo2_rsol": 3.0313641470436505,
+        "orbital_kms": 109.19243596271095,
+        "orbital2_kms": 109.19243596271095,
+        "llenado": 0.3298844848367207
+      },
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Usa la separación y solo calcula el llenado de la primaria."
+    },
+    {
+      "id": "orbita_con_masa_no_positiva",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 1,
+          "masa2_msol": 0,
+          "periodo_orbital_d": 5
+        }
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Una masa se anula y el resultado es null."
+    },
+    {
+      "id": "orbita_sin_escala",
+      "funcion": "orbita",
+      "entrada": [
+        {
+          "masa_msol": 1,
+          "masa2_msol": 1,
+          "separacion_rsol": 0
+        }
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Sin periodo ni separación positivos devuelve null."
+    },
+    {
+      "id": "achatamiento_giro_lento",
+      "funcion": "achatamiento",
+      "entrada": [
+        1,
+        1,
+        2
+      ],
+      "esperado": 1.000010484322614,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Giro lento y razón de radios cercana a 1."
+    },
+    {
+      "id": "achatamiento_giro_rapido",
+      "funcion": "achatamiento",
+      "entrada": [
+        4,
+        6,
+        250
+      ],
+      "esperado": 1.2457263112661372,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Giro rápido subcrítico en una estrella extensa."
+    },
+    {
+      "id": "achatamiento_ruptura",
+      "funcion": "achatamiento",
+      "entrada": [
+        1,
+        1,
+        500
+      ],
+      "esperado": 1.5,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "Velocidad por encima de la ruptura, con razón limitada a 1.5."
+    },
+    {
+      "id": "achatamiento_velocidad_cero",
+      "funcion": "achatamiento",
+      "entrada": [
+        2,
+        3,
+        0
+      ],
+      "esperado": null,
+      "tolerancia": {
+        "relativa": 1e-12,
+        "absoluta": 1e-12
+      },
+      "clase": "analitico",
+      "nota": "La velocidad debe ser positiva, así que devuelve null."
+    },
+    {
+      "id": "acercamiento_q_0_05",
+      "funcion": "acercamiento",
+      "entrada": [
+        20,
+        1
+      ],
+      "esperado": 0.19729288193974923,
+      "tolerancia": {
+        "relativa": 0.02,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Primer periastro balístico respecto a la primaria, con q = 0.05."
+    },
+    {
+      "id": "acercamiento_q_0_2",
+      "funcion": "acercamiento",
+      "entrada": [
+        5,
+        1
+      ],
+      "esperado": 0.10393354787056301,
+      "tolerancia": {
+        "relativa": 0.02,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Primer periastro balístico respecto a la primaria, con q = 0.2."
+    },
+    {
+      "id": "acercamiento_q_1",
+      "funcion": "acercamiento",
+      "entrada": [
+        1,
+        1
+      ],
+      "esperado": 0.050270572254478896,
+      "tolerancia": {
+        "relativa": 0.02,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Primer periastro balístico respecto a la primaria, con q = 1."
+    },
+    {
+      "id": "acercamiento_q_2",
+      "funcion": "acercamiento",
+      "entrada": [
+        1,
+        2
+      ],
+      "esperado": 0.03950493086607494,
+      "tolerancia": {
+        "relativa": 0.02,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Primer periastro balístico respecto a la primaria, con q = 2."
+    },
+    {
+      "id": "acercamiento_q_5",
+      "funcion": "acercamiento",
+      "entrada": [
+        1,
+        5
+      ],
+      "esperado": 0.03067348718136096,
+      "tolerancia": {
+        "relativa": 0.02,
+        "absoluta": 0.0
+      },
+      "clase": "numerico",
+      "nota": "Primer periastro balístico respecto a la primaria, con q = 5."
+    },
+    {
+      "id": "contacto_iguales_leve",
+      "funcion": "contacto",
+      "entrada": [
+        1,
+        1,
+        0.385,
+        0.385
+      ],
+      "esperado": 0.05387115478515625,
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 0.015
+      },
+      "clase": "numerico",
+      "nota": "Masas iguales con un cuello pequeño en L1."
+    },
+    {
+      "id": "contacto_iguales_profundo",
+      "funcion": "contacto",
+      "entrada": [
+        1,
+        1,
+        0.475,
+        0.475
+      ],
+      "esperado": 0.8487930297851562,
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 0.015
+      },
+      "clase": "numerico",
+      "nota": "Masas iguales que casi llenan la superficie exterior."
+    },
+    {
+      "id": "contacto_razon_2_a_1",
+      "funcion": "contacto",
+      "entrada": [
+        2,
+        1,
+        0.459,
+        0.349
+      ],
+      "esperado": 0.28456878662109375,
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 0.015
+      },
+      "clase": "numerico",
+      "nota": "Masas desiguales con una envoltura común."
+    },
+    {
+      "id": "contacto_bajo_lobulo_interior",
+      "funcion": "contacto",
+      "entrada": [
+        1,
+        1,
+        0.25,
+        0.25
+      ],
+      "esperado": 0.0,
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 0.015
+      },
+      "clase": "numerico",
+      "nota": "Volumen por debajo del lóbulo interior, limitado a 0."
+    },
+    {
+      "id": "contacto_sobre_lobulo_exterior",
+      "funcion": "contacto",
+      "entrada": [
+        1,
+        1,
+        0.6,
+        0.6
+      ],
+      "esperado": 1.0,
+      "tolerancia": {
+        "relativa": 0.0,
+        "absoluta": 0.015
+      },
+      "clase": "numerico",
+      "nota": "Volumen por encima del lóbulo exterior, limitado a 1."
+    }
+  ]
+}

@@ -1,0 +1,1009 @@
+{
+  "constantes": {
+    "gm_sol_km3_s2": 132712440018.0,
+    "ua_km": 149597870.7,
+    "pc_km": 30856776000000.0,
+    "c_km_s": 299792.458,
+    "dia_s": 86400.0,
+    "anio_juliano_s": 31557600.0,
+    "ma_s": 31557600000000.0,
+    "r_sol_km": 695700.0,
+    "m_tierra_msol": 3.0034896e-06,
+    "g_km3_por_msol_s2": 132712440018.0,
+    "g_ua_km2_por_msol_s2": 887.1278675091463,
+    "g_pc_km2_por_msol_s2": 0.0043009172448216886,
+    "g_kpc_km2_por_msol_s2": 4.300917244821688e-06,
+    "g_kpc3_por_msol_ma2": 4.498502071130414e-12,
+    "g_adimensional_ocho_y_pitagorico": 1
+  },
+  "casos": [
+    {
+      "nombre": "kepler_1",
+      "entrada": {
+        "a_ua": 1.0,
+        "e": 0.0,
+        "i_grados": 0,
+        "nodo_grados": 0,
+        "argumento_periastro_grados": 0,
+        "anomalia_media_grados": 0.0,
+        "masas_msol": [
+          1,
+          3.0034896e-06
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "velocidad_km_s": [
+          -0.0,
+          29.784736560669295,
+          0.0
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 0.0,
+          "velocidad_km_s": 1.2722558508385298e-15
+        }
+      }
+    },
+    {
+      "nombre": "kepler_2",
+      "entrada": {
+        "a_ua": 1.4,
+        "e": 0.0167,
+        "i_grados": 23,
+        "nodo_grados": 47,
+        "argumento_periastro_grados": 111,
+        "anomalia_media_grados": 123.4,
+        "masas_msol": [
+          1,
+          3.0034896e-06
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          0.24929297829198047,
+          -1.313534418803595,
+          -0.45764737961167523
+        ],
+        "velocidad_km_s": [
+          23.547788289515815,
+          6.036556312311826,
+          -5.5626748157786565
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 4.436087969619339e-17,
+          "velocidad_km_s": 4.408937486173308e-16
+        }
+      }
+    },
+    {
+      "nombre": "kepler_3",
+      "entrada": {
+        "a_ua": 0.6,
+        "e": 0.41,
+        "i_grados": 90,
+        "nodo_grados": 120,
+        "argumento_periastro_grados": 0,
+        "anomalia_media_grados": 180.0,
+        "masas_msol": [
+          0.8,
+          0.2
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          0.423,
+          -0.7326574916016351,
+          0.0
+        ],
+        "velocidad_km_s": [
+          0.0,
+          0.0,
+          -24.87333020234883
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 2.6017105493790882e-17,
+          "velocidad_km_s": 4.510825646187999e-16
+        }
+      }
+    },
+    {
+      "nombre": "kepler_4",
+      "entrada": {
+        "a_ua": 8.2,
+        "e": 0.73,
+        "i_grados": 117,
+        "nodo_grados": 205,
+        "argumento_periastro_grados": 36,
+        "anomalia_media_grados": 254.5,
+        "masas_msol": [
+          2.1,
+          0.4
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          8.479042103641774,
+          -1.1219017015306014,
+          -9.028373927187793
+        ],
+        "velocidad_km_s": [
+          -8.461046547089591,
+          -3.815340645201376,
+          0.23143073110815437
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 6.858968384695634e-16,
+          "velocidad_km_s": 5.5880977001034625e-16
+        }
+      }
+    },
+    {
+      "nombre": "kepler_5",
+      "entrada": {
+        "a_ua": 27.0,
+        "e": 0.93,
+        "i_grados": 180,
+        "nodo_grados": 0,
+        "argumento_periastro_grados": 0,
+        "anomalia_media_grados": 720.0,
+        "masas_msol": [
+          1.2,
+          0.0001
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          1.89,
+          0.0,
+          0.0
+        ],
+        "velocidad_km_s": [
+          0.0,
+          -32.97232571222131,
+          0.0
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 9.769962616701378e-17,
+          "velocidad_km_s": 8.614964008043761e-16
+        }
+      }
+    },
+    {
+      "nombre": "kepler_6",
+      "entrada": {
+        "a_ua": 44.0,
+        "e": 0.9761,
+        "i_grados": 162,
+        "nodo_grados": 278,
+        "argumento_periastro_grados": 304,
+        "anomalia_media_grados": 359.88,
+        "masas_msol": [
+          1.3,
+          0.007
+        ]
+      },
+      "esperado": {
+        "posicion_ua": [
+          1.0993977205388508,
+          0.3164137326546233,
+          -0.36804782693688753
+        ],
+        "velocidad_km_s": [
+          -3.2565291164805164,
+          -43.400393968405695,
+          3.0103823536558156
+        ]
+      },
+      "tolerancia": {
+        "posicion_ua": 1e-10,
+        "velocidad_km_s": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Elementos elípticos de prueba. Bisección de E − e sen(E) = M y rotación perifocal activa Rz(nodo) Rx(i) Rz(argumento). Estado del segundo cuerpo respecto del primero, con μ = G(m₁ + m₂), x hacia el nodo de referencia y z al polo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posicion_ua": 5.882900165568334e-17,
+          "velocidad_km_s": 2.9290154922479653e-15
+        }
+      }
+    },
+    {
+      "nombre": "ocho_t_tercio",
+      "entrada": {
+        "g": 1,
+        "masas": [
+          1,
+          1,
+          1
+        ],
+        "posiciones": [
+          [
+            -0.97000436,
+            0.24308753
+          ],
+          [
+            0.97000436,
+            -0.24308753
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "velocidades": [
+          [
+            -0.466203685,
+            -0.43236573
+          ],
+          [
+            -0.466203685,
+            -0.43236573
+          ],
+          [
+            0.93240737,
+            0.86473146
+          ]
+        ],
+        "periodo_nominal": 6.32591398,
+        "tiempo": 2.1086379933333332
+      },
+      "esperado": {
+        "posiciones": [
+          [
+            -1.120863971606375e-08,
+            -1.3999399819641501e-08
+          ],
+          [
+            -0.9700043523996155,
+            0.24308754514277628
+          ],
+          [
+            0.9700043636082553,
+            -0.24308753114337647
+          ]
+        ],
+        "velocidades": [
+          [
+            0.9324073747201818,
+            0.8647314548269709
+          ],
+          [
+            -0.46620370149123425,
+            -0.4323657212737037
+          ],
+          [
+            -0.46620367322894757,
+            -0.43236573355326724
+          ]
+        ],
+        "energia_inicial": -1.2871419917663256,
+        "energia_final": -1.2871419917663256
+      },
+      "tolerancia": {
+        "posiciones": 1e-09,
+        "velocidades": 1e-09,
+        "energia_inicial": 1e-10,
+        "energia_final": 1e-10
+      },
+      "metodo": {
+        "descripcion": "Gravedad newtoniana por pares, con punto medio modificado extrapolado a orden 12 y paso adaptativo. Unidades adimensionales. Se usan condiciones iniciales redondeadas a ocho decimales.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posiciones": 5.2130991332840905e-17,
+          "velocidades": 4.428253218211968e-17,
+          "energia_inicial": 6.936124096844119e-17,
+          "energia_final": 7.081789606379211e-17
+        }
+      }
+    },
+    {
+      "nombre": "ocho_t",
+      "entrada": {
+        "g": 1,
+        "masas": [
+          1,
+          1,
+          1
+        ],
+        "posiciones": [
+          [
+            -0.97000436,
+            0.24308753
+          ],
+          [
+            0.97000436,
+            -0.24308753
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "velocidades": [
+          [
+            -0.466203685,
+            -0.43236573
+          ],
+          [
+            -0.466203685,
+            -0.43236573
+          ],
+          [
+            0.93240737,
+            0.86473146
+          ]
+        ],
+        "periodo_nominal": 6.32591398,
+        "tiempo": 6.32591398
+      },
+      "esperado": {
+        "posiciones": [
+          [
+            -0.9700043444311253,
+            0.2430875434567938
+          ],
+          [
+            0.9700043744862956,
+            -0.24308751553722463
+          ],
+          [
+            -3.0055170291136654e-08,
+            -2.7919569170670944e-08
+          ]
+        ],
+        "velocidades": [
+          [
+            -0.4662037239639192,
+            -0.4323657205120078
+          ],
+          [
+            -0.46620364679536236,
+            -0.43236573991692573
+          ],
+          [
+            0.9324073707592816,
+            0.8647314604289335
+          ]
+        ],
+        "energia_inicial": -1.2871419917663256,
+        "energia_final": -1.2871419917663256
+      },
+      "tolerancia": {
+        "posiciones": 1e-09,
+        "velocidades": 1e-09,
+        "energia_inicial": 1e-10,
+        "energia_final": 1e-10
+      },
+      "metodo": {
+        "descripcion": "Gravedad newtoniana por pares, con punto medio modificado extrapolado a orden 12 y paso adaptativo. Unidades adimensionales. Se usan condiciones iniciales redondeadas a ocho decimales.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posiciones": 5.57264410154454e-17,
+          "velocidades": 4.7930797391372634e-17,
+          "energia_inicial": 6.936124096844119e-17,
+          "energia_final": 7.361332617832166e-17
+        }
+      }
+    },
+    {
+      "nombre": "tres_cuerpos_pitagorico",
+      "entrada": {
+        "g": 1,
+        "masas": [
+          3,
+          4,
+          5
+        ],
+        "posiciones": [
+          [
+            1,
+            3
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "velocidades": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "tiempo": 10
+      },
+      "esperado": {
+        "posiciones": [
+          [
+            0.7784804101380854,
+            0.14139230029008618
+          ],
+          [
+            -2.0250924779781987,
+            0.0972193841460584
+          ],
+          [
+            1.1529857362997076,
+            -0.16261088749089841
+          ]
+        ],
+        "velocidades": [
+          [
+            1.7339443623805864,
+            3.22473836961829
+          ],
+          [
+            -0.28255545657033176,
+            -0.3862989478437177
+          ],
+          [
+            -0.8143222521720864,
+            -1.625803863496
+          ]
+        ],
+        "energia_inicial": -12.816666666666666,
+        "energia_final": -12.816666666666666
+      },
+      "tolerancia": {
+        "posiciones": 1e-08,
+        "velocidades": 1e-08,
+        "energia_inicial": 1e-10,
+        "energia_final": 1e-10
+      },
+      "metodo": {
+        "descripcion": "Gravedad newtoniana por pares, con punto medio modificado extrapolado a orden 12 y paso adaptativo. Unidades adimensionales. E = energía cinética más potencial de los tres pares.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "posiciones": 5.139139456015711e-15,
+          "velocidades": 2.1780137268609455e-14,
+          "energia_inicial": 2.3684757858670006e-16,
+          "energia_final": 5.435837072323597e-15
+        }
+      }
+    },
+    {
+      "nombre": "precesion_mercurio",
+      "entrada": {
+        "objeto": "Mercurio",
+        "a_ua": 0.38709927,
+        "e": 0.20563593,
+        "masa_total_msol": 1,
+        "nu": 0.0
+      },
+      "esperado": {
+        "primer_orden_segundos_arco_siglo": 42.98047539842167,
+        "integrado_1pn_segundos_arco_siglo": 42.980454510874615
+      },
+      "tolerancia": {
+        "primer_orden_segundos_arco_siglo": 1e-07,
+        "integrado_1pn_segundos_arco_siglo": 1e-07
+      },
+      "metodo": {
+        "descripcion": "Primer orden: 6πGM/[a(1 − e²)c²]. Integración adaptativa de orden 12 de la aceleración 1PN armónica en componentes polares, usando el ángulo como variable independiente. Se parte de un periastro osculador newtoniano y se busca el siguiente mínimo radial. Se supone masa de prueba (ν = 0). Se usan 100 años julianos y el periodo radial de cada modelo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "primer_orden_segundos_arco_siglo": 1.2687407168278892e-16,
+          "integrado_1pn_segundos_arco_siglo": 1.1831373749519548e-10
+        }
+      }
+    },
+    {
+      "nombre": "precesion_s2",
+      "entrada": {
+        "objeto": "S2",
+        "a_segundos_arco": 0.1255,
+        "distancia_kpc": 8.32,
+        "e": 0.8839,
+        "masa_total_msol": 4280000,
+        "nu": 0.0
+      },
+      "esperado": {
+        "a_ua": 1044.1600062631217,
+        "primer_orden_minutos_arco_orbita": 11.986888634516884,
+        "integrado_1pn_minutos_arco_orbita": 11.96770425516401
+      },
+      "tolerancia": {
+        "a_ua": 1e-08,
+        "primer_orden_minutos_arco_orbita": 1e-08,
+        "integrado_1pn_minutos_arco_orbita": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Primer orden: 6πGM/[a(1 − e²)c²]. Integración adaptativa de orden 12 de la aceleración 1PN armónica en componentes polares, usando el ángulo como variable independiente. Se parte de un periastro osculador newtoniano y se busca el siguiente mínimo radial. Se supone masa de prueba (ν = 0). El semieje se obtiene por la aproximación de ángulo pequeño.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "a_ua": 4.8802612504688337e-14,
+          "primer_orden_minutos_arco_orbita": 2.115269630106724e-16,
+          "integrado_1pn_minutos_arco_orbita": 2.0096322445744828e-15
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_r2",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 2.0
+      },
+      "esperado": {
+        "masa_interior_msol": 12396694214.876034,
+        "velocidad_circular_km_s": 163.27454781370793,
+        "velocidad_escape_km_s": 765.8255122434598,
+        "densidad_msol_kpc3": 224203995.7154799,
+        "dispersion_radial_km_s": 167.61712772576598
+      },
+      "tolerancia": {
+        "masa_interior_msol": 0.01,
+        "velocidad_circular_km_s": 1e-08,
+        "velocidad_escape_km_s": 1e-08,
+        "densidad_msol_kpc3": 0.0001,
+        "dispersion_radial_km_s": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Perfil y potencial esférico de Hernquist. Dispersión radial isótropa mediante cuadratura de Romberg de la integral de Jeans hasta infinito, con presión nula en el límite.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "masa_interior_msol": 7.251077447055785e-07,
+          "velocidad_circular_km_s": 1.2322849475414662e-15,
+          "velocidad_escape_km_s": 5.1491845272154493e-14,
+          "densidad_msol_kpc3": 4.613614824288285e-09,
+          "dispersion_radial_km_s": 7.683706151560337e-15
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_r8",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 8.0
+      },
+      "esperado": {
+        "masa_interior_msol": 122448979591.83673,
+        "velocidad_circular_km_s": 256.57428942154104,
+        "velocidad_escape_km_s": 678.8317626225079,
+        "densidad_msol_kpc3": 27188002.760322865,
+        "dispersion_radial_km_s": 185.147565393456
+      },
+      "tolerancia": {
+        "masa_interior_msol": 0.01,
+        "velocidad_circular_km_s": 1e-08,
+        "velocidad_escape_km_s": 1e-08,
+        "densidad_msol_kpc3": 0.0001,
+        "dispersion_radial_km_s": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Perfil y potencial esférico de Hernquist. Dispersión radial isótropa mediante cuadratura de Romberg de la integral de Jeans hasta infinito, con presión nula en el límite.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "masa_interior_msol": 3.736846301020408e-06,
+          "velocidad_circular_km_s": 1.024428483832227e-14,
+          "velocidad_escape_km_s": 1.1647224625216653e-14,
+          "densidad_msol_kpc3": 1.1622482599486212e-09,
+          "dispersion_radial_km_s": 7.214005463413038e-16
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_r20",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 20.0
+      },
+      "esperado": {
+        "masa_interior_msol": 375000000000.0,
+        "velocidad_circular_km_s": 283.9757002639604,
+        "velocidad_escape_km_s": 567.9514005279208,
+        "densidad_msol_kpc3": 3730193.978716297,
+        "dispersion_radial_km_s": 167.37144363063288
+      },
+      "tolerancia": {
+        "masa_interior_msol": 0.01,
+        "velocidad_circular_km_s": 1e-08,
+        "velocidad_escape_km_s": 1e-08,
+        "densidad_msol_kpc3": 0.0001,
+        "dispersion_radial_km_s": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Perfil y potencial esférico de Hernquist. Dispersión radial isótropa mediante cuadratura de Romberg de la integral de Jeans hasta infinito, con presión nula en el límite.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "masa_interior_msol": 0.0,
+          "velocidad_circular_km_s": 2.7428868869413337e-14,
+          "velocidad_escape_km_s": 5.485773773882667e-14,
+          "densidad_msol_kpc3": 1.4306918395171842e-10,
+          "dispersion_radial_km_s": 1.1827518047633995e-14
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_r60",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 60.0
+      },
+      "esperado": {
+        "masa_interior_msol": 843750000000.0,
+        "velocidad_circular_km_s": 245.93017048606498,
+        "velocidad_escape_km_s": 401.60228669768964,
+        "densidad_msol_kpc3": 155424.74911317904,
+        "dispersion_radial_km_s": 123.72728479802159
+      },
+      "tolerancia": {
+        "masa_interior_msol": 0.01,
+        "velocidad_circular_km_s": 1e-08,
+        "velocidad_escape_km_s": 1e-08,
+        "densidad_msol_kpc3": 0.0001,
+        "dispersion_radial_km_s": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Perfil y potencial esférico de Hernquist. Dispersión radial isótropa mediante cuadratura de Romberg de la integral de Jeans hasta infinito, con presión nula en el límite.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "masa_interior_msol": 0.0,
+          "velocidad_circular_km_s": 1.3713041993281417e-14,
+          "velocidad_escape_km_s": 1.862437329738916e-14,
+          "densidad_msol_kpc3": 5.961215997988267e-12,
+          "dispersion_radial_km_s": 7.089729465393931e-15
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_r200",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 200.0
+      },
+      "esperado": {
+        "masa_interior_msol": 1239669421487.6033,
+        "velocidad_circular_km_s": 163.27454781370793,
+        "velocidad_escape_km_s": 242.17529089544985,
+        "densidad_msol_kpc3": 2242.039957154799,
+        "dispersion_radial_km_s": 75.95940718596144
+      },
+      "tolerancia": {
+        "masa_interior_msol": 0.01,
+        "velocidad_circular_km_s": 1e-08,
+        "velocidad_escape_km_s": 1e-08,
+        "densidad_msol_kpc3": 0.0001,
+        "dispersion_radial_km_s": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Perfil y potencial esférico de Hernquist. Dispersión radial isótropa mediante cuadratura de Romberg de la integral de Jeans hasta infinito, con presión nula en el límite.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "masa_interior_msol": 3.430074896694215e-05,
+          "velocidad_circular_km_s": 1.2322849475414662e-15,
+          "velocidad_escape_km_s": 5.4585356560305495e-15,
+          "densidad_msol_kpc3": 8.237041716151632e-14,
+          "dispersion_radial_km_s": 3.0775824875430112e-15
+        }
+      }
+    },
+    {
+      "nombre": "hernquist_escala",
+      "entrada": {
+        "masa_msol": 1500000000000,
+        "r_kpc": 6.6,
+        "velocidad_circular_km_s": 239.0
+      },
+      "esperado": {
+        "a_kpc": 20.70236318428161
+      },
+      "tolerancia": {
+        "a_kpc": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Despeje de a en v_c² = GMr/(r + a)².",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "a_kpc": 1.630986735304462e-16
+        }
+      }
+    },
+    {
+      "nombre": "centros_primer_pericentro",
+      "entrada": {
+        "masas_msol": [
+          1500000000000,
+          1500000000000
+        ],
+        "escalas_kpc": [
+          20.0,
+          20.0
+        ],
+        "separacion_kpc": 770.0,
+        "velocidad_radial_km_s": -109.3,
+        "velocidad_tangencial_km_s": 17.0
+      },
+      "esperado": {
+        "primer_pericentro_kpc": 20.524951432237923,
+        "tiempo_primer_pericentro_ma": 3854.174821081527
+      },
+      "tolerancia": {
+        "primer_pericentro_kpc": 1e-08,
+        "tiempo_primer_pericentro_ma": 1e-07
+      },
+      "metodo": {
+        "descripcion": "Estado relativo sin fricción. Potencial −G(m₁ + m₂)/(r + a₁ + a₂). Energía y momento angular conservados. Primer punto de retorno por bisección y tiempo por cuadratura de Romberg de dr/|v_r|, con sustitución cuadrática en el extremo.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "primer_pericentro_kpc": 6.918974236704094e-16,
+          "tiempo_primer_pericentro_ma": 1.5173932250629338e-13
+        }
+      }
+    },
+    {
+      "nombre": "centros_parabolicos",
+      "entrada": {
+        "masas_msol": [
+          330000000000,
+          330000000000
+        ],
+        "escalas_kpc": [
+          10,
+          10
+        ],
+        "pericentro_kpc": 14.8,
+        "tiempo_despues_ma": 300
+      },
+      "esperado": {
+        "rapidez_pericentro_km_s": 403.90375130818313,
+        "separacion_kpc": 86.89377423461121
+      },
+      "tolerancia": {
+        "rapidez_pericentro_km_s": 1e-08,
+        "separacion_kpc": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Estado relativo sin fricción. Energía específica cero para el potencial suavizado. Rapidez tangencial en el periastro y propagación radial adaptativa de orden 12.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "rapidez_pericentro_km_s": 2.1796937222407728e-14,
+          "separacion_kpc": 3.031824278108747e-15
+        }
+      }
+    },
+    {
+      "nombre": "friccion_r2_v5",
+      "entrada": {
+        "masa_halo_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 2.0,
+        "rapidez_km_s": 5.0,
+        "masa_secundaria_msol": 150000000000,
+        "ln_lambda": 2
+      },
+      "esperado": {
+        "magnitud_aceleracion_kpc_ma2": 0.004616588607794814
+      },
+      "tolerancia": {
+        "magnitud_aceleracion_kpc_ma2": 1e-11
+      },
+      "metodo": {
+        "descripcion": "Combinaciones de prueba. Magnitud de Chandrasekhar con σ de Jeans local. Se integra el corchete como (4/√π)∫₀ˣ t² exp(−t²) dt. La dirección es opuesta a la velocidad.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "magnitud_aceleracion_kpc_ma2": 9.291384800675283e-20
+        }
+      }
+    },
+    {
+      "nombre": "friccion_r8_v100",
+      "entrada": {
+        "masa_halo_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 8.0,
+        "rapidez_km_s": 100.0,
+        "masa_secundaria_msol": 150000000000,
+        "ln_lambda": 2
+      },
+      "esperado": {
+        "magnitud_aceleracion_kpc_ma2": 0.007619260472717407
+      },
+      "tolerancia": {
+        "magnitud_aceleracion_kpc_ma2": 1e-11
+      },
+      "metodo": {
+        "descripcion": "Combinaciones de prueba. Magnitud de Chandrasekhar con σ de Jeans local. Se integra el corchete como (4/√π)∫₀ˣ t² exp(−t²) dt. La dirección es opuesta a la velocidad.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "magnitud_aceleracion_kpc_ma2": 5.408909016106872e-20
+        }
+      }
+    },
+    {
+      "nombre": "friccion_r20_v250",
+      "entrada": {
+        "masa_halo_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 20.0,
+        "rapidez_km_s": 250.0,
+        "masa_secundaria_msol": 150000000000,
+        "ln_lambda": 2
+      },
+      "esperado": {
+        "magnitud_aceleracion_kpc_ma2": 0.0020640818809795096
+      },
+      "tolerancia": {
+        "magnitud_aceleracion_kpc_ma2": 1e-11
+      },
+      "metodo": {
+        "descripcion": "Combinaciones de prueba. Magnitud de Chandrasekhar con σ de Jeans local. Se integra el corchete como (4/√π)∫₀ˣ t² exp(−t²) dt. La dirección es opuesta a la velocidad.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "magnitud_aceleracion_kpc_ma2": 1.7939617258774165e-19
+        }
+      }
+    },
+    {
+      "nombre": "friccion_r60_v450",
+      "entrada": {
+        "masa_halo_msol": 1500000000000,
+        "a_kpc": 20.0,
+        "r_kpc": 60.0,
+        "rapidez_km_s": 450.0,
+        "masa_secundaria_msol": 150000000000,
+        "ln_lambda": 2
+      },
+      "esperado": {
+        "magnitud_aceleracion_kpc_ma2": 5.5749513992281386e-05
+      },
+      "tolerancia": {
+        "magnitud_aceleracion_kpc_ma2": 1e-11
+      },
+      "metodo": {
+        "descripcion": "Combinaciones de prueba. Magnitud de Chandrasekhar con σ de Jeans local. Se integra el corchete como (4/√π)∫₀ˣ t² exp(−t²) dt. La dirección es opuesta a la velocidad.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "magnitud_aceleracion_kpc_ma2": 2.6783428934842455e-21
+        }
+      }
+    },
+    {
+      "nombre": "marea",
+      "entrada": {
+        "log10_masa_agujero_msol": 6.2,
+        "masa_estrella_msol": 0.64,
+        "radio_estrella_rsol": 0.7
+      },
+      "esperado": {
+        "radio_marea_rsol": 94.70466714563115,
+        "dispersion_energia_km2_s2": 23596354.202383462,
+        "periodo_mas_ligado_dias": 47.18081150340138,
+        "horizonte_rsol": 6.727879749721699
+      },
+      "tolerancia": {
+        "radio_marea_rsol": 1e-08,
+        "dispersion_energia_km2_s2": 1e-06,
+        "periodo_mas_ligado_dias": 1e-08,
+        "horizonte_rsol": 1e-09
+      },
+      "metodo": {
+        "descripcion": "Radio de marea R(M/m)^(1/3) y dispersión específica Δε = GMR/rₜ². Periodo kepleriano del gas con energía específica −Δε. Horizonte de Schwarzschild (giro nulo).",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "radio_marea_rsol": 5.5603717881619515e-15,
+          "dispersion_energia_km2_s2": 1.5064486821149023e-09,
+          "periodo_mas_ligado_dias": 2.1874303887621905e-15,
+          "horizonte_rsol": 4.1809790863907803e-16
+        }
+      }
+    },
+    {
+      "nombre": "plummer",
+      "entrada": {
+        "masa_msol": 870,
+        "radio_plummer_pc": 2
+      },
+      "esperado": {
+        "radio_media_masa_pc": 2.6095320530082136,
+        "velocidad_rms_km_s": 0.7423107434756194,
+        "energia_potencial_msol_km2_s2": -479.39195869501435,
+        "energia_total_msol_km2_s2": -239.69597934750718,
+        "tiempo_cruce_ma": 8.94478036564148
+      },
+      "tolerancia": {
+        "radio_media_masa_pc": 1e-09,
+        "velocidad_rms_km_s": 1e-09,
+        "energia_potencial_msol_km2_s2": 1e-07,
+        "energia_total_msol_km2_s2": 1e-07,
+        "tiempo_cruce_ma": 1e-08
+      },
+      "metodo": {
+        "descripcion": "Esfera de Plummer en equilibrio virial. Inversión de M(<r) = M/2, U = −3πGM²/(32a), v_rms = √(−U/M) y energía total E = U/2 en la definición del tiempo de cruce.",
+        "refinamiento": "36 → 52 cifras decimales; umbral numérico 2e-17 → 2e-21 cuando hay integración, cuadratura o búsqueda de raíces.",
+        "criterio": "Tolerancia absoluta en las unidades de salida, por componente. Se reporta el máximo de |grueso − fino| más el redondeo a binario64 para cada componente, como estimación de convergencia.",
+        "diferencia_absoluta_maxima": {
+          "radio_media_masa_pc": 1.5862154665304915e-16,
+          "velocidad_rms_km_s": 1.5667626326746006e-17,
+          "energia_potencial_msol_km2_s2": 4.944449361951209e-15,
+          "energia_total_msol_km2_s2": 2.4722246809756045e-15,
+          "tiempo_cruce_ma": 5.894359389305733e-16
+        }
+      }
+    }
+  ]
+}

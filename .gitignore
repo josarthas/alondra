@@ -1,0 +1,15 @@
+_sitio/
+node_modules/
+*.tgz
+__pycache__/
+
+# Instrucciones y ajustes de asistentes de código: cada quien usa los suyos.
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+agent_tasks/
+.agents/
+.claude/
+.codex/
+.gemini/

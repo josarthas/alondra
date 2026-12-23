@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Alondra: objetos del cielo en 3D a partir de sus datos</title>
+<meta name="description" content="Biblioteca de JavaScript que dibuja en WebGL estrellas, agujeros negros, púlsares y nebulosas a partir de sus datos. Sin dependencias.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffc27a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.lang = /^es/i.test(navigator.language || 'es') ? 'es' : 'en';</script>
+</head>
+<body>
+<a class="saltar" href="#galeria"><span lang="es">Ir a la galería</span><span lang="en">Skip to the gallery</span></a>
+
+<header class="barra">
+  <a class="marca" href="#visor">Alondra</a>
+  <nav aria-label="Principal">
+    <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+    <a href="#instalar"><span lang="es">Instalar</span><span lang="en">Install</span></a>
+    <a href="#api">API</a>
+    <a href="#limites"><span lang="es">Límites</span><span lang="en">Limits</span></a>
+    <a href="{{REPO}}">GitHub</a>
+  </nav>
+  <button id="idioma" type="button">English</button>
+</header>
+
+<main>
+<section id="visor" class="visor" aria-labelledby="titulo">
+  <div class="escena">
+    <canvas id="lienzo" role="img" aria-describedby="ayuda"></canvas>
+    <p id="aviso-escena" class="aviso-escena" role="status"></p>
+    <div class="lema">
+      <h1 id="titulo"><span lang="es">Dale los datos de una estrella y la dibuja</span><span lang="en">Give it the data of a star and it draws it</span></h1>
+      <p><span lang="es">Alondra es una biblioteca de JavaScript para 20 tipos de objetos del cielo, de una estrella a dos galaxias que chocan. WebGL directo, {{PESO}} KB comprimida, sin dependencias.</span><span lang="en">Alondra is a JavaScript library for 20 types of objects in the sky, from one star to two colliding galaxies. Plain WebGL, {{PESO}} KB gzipped, no dependencies.</span></p>
+    </div>
+    <p id="reloj" class="reloj" hidden></p>
+    <div id="tiempo-barra" class="tiempo" hidden>
+      <label for="linea-tiempo"><span lang="es">Tiempo</span><span lang="en">Time</span></label>
+      <input id="linea-tiempo" type="range" step="any">
+    </div>
+    <div class="mandos">
+      <button id="pausa" type="button"></button>
+      <button id="menos" type="button">−</button>
+      <button id="mas" type="button">+</button>
+      <button id="restablecer" type="button"><span lang="es">Restablecer</span><span lang="en">Reset</span></button>
+      <button id="foto" type="button"><span lang="es">Guardar PNG</span><span lang="en">Save PNG</span></button>
+    </div>
+    <p id="ayuda" class="oculto"><span lang="es">Se gira arrastrando o con las flechas. Se acerca con los botones, las teclas + y −, o pellizcando.</span><span lang="en">Drag or use the arrow keys to rotate. Zoom with the buttons, the + and − keys, or by pinching.</span></p>
+  </div>
+
+  <div class="ficha">
+    <label class="elegir" for="objeto"><span lang="es">Objeto</span><span lang="en">Object</span></label>
+    <select id="objeto"></select>
+    <form id="datos" autocomplete="off"></form>
+    <div id="opciones" class="opciones"></div>
+    <div class="codigo">
+      <div class="codigo-barra">
+        <div>
+          <button type="button" data-formato="html" aria-pressed="true">HTML</button>
+          <button type="button" data-formato="esm" aria-pressed="false">ESM</button>
+        </div>
+        <button id="copiar" type="button"></button>
+      </div>
+      <pre tabindex="0"><code id="codigo"></code></pre>
+    </div>
+    <details class="origen" open>
+      <summary><span lang="es">Qué es dato y qué es invención</span><span lang="en">What is data and what is invented</span></summary>
+      <div id="origen"></div>
+    </details>
+  </div>
+</section>
+
+<section id="galeria" class="galeria" aria-labelledby="t-galeria">
+  <h2 id="t-galeria"><span lang="es">Los 20 tipos, con objetos reales</span><span lang="en">All 20 types, with real objects</span></h2>
+  <p class="entrada"><span lang="es">Cada imagen sale solo de datos publicados, sin retoques por objeto. Elige uno para abrirlo en el visor y mover sus cifras.</span><span lang="en">Each image comes only from published data, with no per-object retouching. Pick one to open it in the viewer and move its numbers.</span></p>
+  <ul id="lista" class="lista"></ul>
+</section>
+
+<div class="carta">
+<section id="instalar" aria-labelledby="t-instalar">
+  <h2 id="t-instalar"><span lang="es">Instalar</span><span lang="en">Install</span></h2>
+  <p>{{ESTADO}}</p>
+  <div class="pares">
+    <div><h3><span lang="es">Un archivo en la página</span><span lang="en">One file in the page</span></h3>
+      <p><span lang="es">Funciona al abrir el HTML con doble clic, sin servidor ni conexión.</span><span lang="en">It works by opening the HTML with a double click, with no server and no connection.</span> <a href="alondra.js" download>alondra.js</a></p>
+      <pre tabindex="0"><code>&lt;canvas id="cielo" style="width:100%;height:400px;background:#000"&gt;&lt;/canvas&gt;
+&lt;script src="alondra.js"&gt;&lt;/script&gt;</code></pre></div>
+    <div><h3>npm</h3>
+      <p><span lang="es">CommonJS, ESM y tipos de TypeScript incluidos.</span><span lang="en">CommonJS, ESM and TypeScript types included.</span></p>
+      <pre tabindex="0"><code>npm install {{NOMBRE}}</code></pre></div>
+  </div>
+</section>
+
+<section id="ejemplos" aria-labelledby="t-ejemplos">
+  <h2 id="t-ejemplos"><span lang="es">Ejemplos</span><span lang="en">Examples</span></h2>
+  <div class="pares">
+    <div><h3><span lang="es">Cambiar de objeto en el mismo lienzo</span><span lang="en">Switch objects on the same canvas</span></h3>
+      <pre tabindex="0"><code>const escena = await Alondra.crear(lienzo, sol);
+await escena.cambiar({
+  tipo: 'doble',
+  datos: { masa_msol: 3.17, masa2_msol: 0.7,
+    radio_rsol: 2.73, radio2_rsol: 3.48,
+    periodo_orbital_d: 2.867328 }
+});</code></pre></div>
+    <div><h3><span lang="es">Una fila de la base de datos, tal cual</span><span lang="en">A database row, as is</span></h3>
+      <pre tabindex="0"><code>// <span lang="es">Los números pueden llegar como texto.</span><span lang="en">Numbers may arrive as text.</span>
+// <span lang="es">El identificador siempre es texto.</span><span lang="en">The identifier is always text.</span>
+await escena.cambiar({
+  tipo: 'estrella', id: fila.source_id,
+  datos: { teff_k: '3600', logg_cgs: '0',
+    radio_rsol: '764' }
+});</code></pre></div>
+    <div><h3><span lang="es">Datos que cambian</span><span lang="en">Changing data</span></h3>
+      <pre tabindex="0"><code>barra.oninput = () =>
+  escena.actualizar({ masa2_msol: barra.value });
+
+// <span lang="es">O desde tu servidor, cuando cambie la base.</span><span lang="en">Or from your server, when the database changes.</span>
+new EventSource('/objetos/algol').onmessage =
+  e => escena.actualizar(JSON.parse(e.data));</code></pre></div>
+    <div><h3><span lang="es">Solo la física</span><span lang="en">Only the physics</span></h3>
+      <pre tabindex="0"><code>const { orbita } = Alondra.partes.fisica;
+const { separacion_rsol, llenado2 } = orbita({
+  masa_msol: 3.17, masa2_msol: 0.7,
+  radio2_rsol: 3.48, periodo_orbital_d: 2.867328
+});
+// <span lang="es">llenado2 > 1: la compañera pierde gas.</span><span lang="en">llenado2 > 1: the companion is losing gas.</span></code></pre></div>
+    <div><h3><span lang="es">Contar lo que se supone</span><span lang="en">Tell what is assumed</span></h3>
+      <pre tabindex="0"><code>const { recibidos, calculados, avisos } =
+  Alondra.describir(objeto, { idioma: '<span lang="es">es</span><span lang="en">en</span>' });
+for (const a of avisos)
+  console.log(a.clase, a.texto);</code></pre></div>
+    <div><h3><span lang="es">Una simulación que se mueve sola</span><span lang="en">A simulation that moves by itself</span></h3>
+      <pre tabindex="0"><code>const escena = await Alondra.crear(lienzo, {
+  tipo: 'sistema',
+  cuerpos: [
+    { id: 'sol', masa_msol: 1, teff_k: 5772 },
+    { id: 'tierra', alrededor: 'sol', masa_mtierra: 1,
+      semieje_ua: 1, excentricidad: 0.017 }
+  ]
+});
+escena.correr(4);          // <span lang="es">cuatro veces más rápido</span><span lang="en">four times faster</span>
+escena.actualizar({ cuerpos: { sol: { masa_msol: 2 } } });</code></pre></div>
+    <div><h3><span lang="es">Guardar una imagen</span><span lang="en">Save an image</span></h3>
+      <pre tabindex="0"><code>const foto = escena.imagen(1920, 1080, '#000');
+if (foto) enlace.href = foto.toDataURL();</code></pre></div>
+  </div>
+  <p><a href="ejemplos/index.html"><span lang="es">Página mínima con un ejemplo inventado de cada tipo</span><span lang="en">Minimal page with one made-up example of each type</span></a></p>
+</section>
+
+<section id="api" aria-labelledby="t-api">
+  <h2 id="t-api">API</h2>
+  <div class="tabla" tabindex="0" role="region" aria-labelledby="t-api"><table>
+    <thead><tr><th><span lang="es">Función</span><span lang="en">Function</span></th><th><span lang="es">Qué hace</span><span lang="en">What it does</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>crear(lienzo, objeto, opciones)</code></td><td><span lang="es">Promesa con la escena. Opciones: <code>idioma</code>, <code>vista</code>, <code>curvatura</code>, <code>calidad</code>, <code>movimiento</code>, <code>inclinacion</code>, <code>encuadre</code>, <code>gestos</code>, <code>tacto</code>.</span><span lang="en">Promise with the scene. Options: <code>idioma</code> (language), <code>vista</code> (view), <code>curvatura</code> (light bending), <code>calidad</code> (quality), <code>movimiento</code> (motion), <code>inclinacion</code> (tilt), <code>encuadre</code> (framing), <code>gestos</code> (gestures), <code>tacto</code> (touch-action).</span></td></tr>
+      <tr><td><code>escena.cambiar(objeto)</code></td><td><span lang="es">Dibuja otro objeto, de cualquier tipo.</span><span lang="en">Draws another object, of any type.</span></td></tr>
+      <tr><td><code>escena.actualizar(cambios)</code></td><td><span lang="es">Cambia solo esos datos, en marcha y sin esperar. <code>escena.datos.teff_k = 9000</code> hace lo mismo.</span><span lang="en">Changes only those values, on the fly and without waiting. <code>escena.datos.teff_k = 9000</code> does the same.</span></td></tr>
+      <tr><td><code>escena.girar(x, y)</code>, <code>acercar(factor)</code>, <code>restablecer()</code></td><td><span lang="es">Punto de vista.</span><span lang="en">Point of view.</span></td></tr>
+      <tr><td><code>escena.pausar(si)</code>, <code>ver(vista)</code>, <code>curvar(si)</code>, <code>ajustar(calidad)</code></td><td><span lang="es">Movimiento y forma de dibujar.</span><span lang="en">Motion and drawing style.</span></td></tr>
+      <tr><td><code>escena.correr(veces)</code>, <code>ir(momento)</code>, <code>seguir(id)</code>, <code>simulacion</code></td><td><span lang="es">En las simulaciones: velocidad, también hacia atrás; saltar a un momento; centrar un cuerpo; leer tiempo, cuerpos y sucesos.</span><span lang="en">In simulations: speed, also backwards; jump to a moment; center a body; read time, bodies and events.</span></td></tr>
+      <tr><td><code>simular(objeto)</code></td><td><span lang="es">La misma física sin imagen, para un servidor, una prueba u otro motor gráfico.</span><span lang="en">The same physics with no image, for a server, a test or another graphics engine.</span></td></tr>
+      <tr><td><code>escena.imagen(ancho, alto, fondo)</code></td><td><span lang="es">Lienzo nuevo con la imagen.</span><span lang="en">New canvas with the image.</span></td></tr>
+      <tr><td><code>escena.destruir()</code></td><td><span lang="es">Libera todo lo que usaba.</span><span lang="en">Releases everything it used.</span></td></tr>
+      <tr><td><code>describir(objeto)</code>, <code>faltan(objeto)</code></td><td><span lang="es">Datos recibidos, calculados, supuestos y faltantes. No necesitan navegador.</span><span lang="en">Received, computed, assumed and missing data. No browser needed.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><a lang="es" href="{{REPO}}/blob/main/docs/API.md">Referencia completa</a><a lang="en" href="{{REPO}}/blob/main/docs/API.en.md">Full reference</a></p>
+</section>
+
+<section id="limites" aria-labelledby="t-limites">
+  <h2 id="t-limites"><span lang="es">Lo que no debes creerle a la imagen</span><span lang="en">What not to believe in the image</span></h2>
+  <div class="prosa" lang="es">
+    <p>Son recreaciones, no fotografías. Nadie ha visto así casi ninguno de estos objetos. Los cinco tipos simulados calculan la gravedad, pero con simplificaciones.</p>
+    <ul>
+      <li>De los datos salen el color según la temperatura, el oscurecimiento del borde, la forma de las estrellas dobles según sus masas, la curvatura de la luz y el ritmo de los giros.</li>
+      <li>Son inventados el dibujo del gas, las erupciones, la inclinación de casi todo y el fondo de estrellas.</li>
+      <li>Los agujeros negros se calculan sin rotación, aunque el objeto real gire. En una fusión, sumar la gravedad de los dos es una aproximación.</li>
+      <li>El tiempo casi nunca es real: un púlsar se frena para poder verlo y una órbita de meses se acelera. <code>describir().ritmo</code> dice cuánto.</li>
+      <li>Los tamaños no son comparables entre objetos: cada uno llena el lienzo.</li>
+      <li>En un sistema, los cuerpos se dibujan mucho más grandes que a escala, y si las órbitas son muy distintas las distancias se comprimen. Las órbitas sí salen de la gravedad entre todos.</li>
+      <li>Las estrellas de una galaxia y de un cúmulo son una muestra inventada con el tamaño, la masa y el giro publicados. En un choque, las estrellas no tienen masa propia y los halos se frenan con una fórmula aproximada: el primer paso es fiable, el momento de la fusión puede errar en un 50 %.</li>
+    </ul>
+  </div>
+  <div class="prosa" lang="en">
+    <p>These are recreations, not photographs. Nobody has seen almost any of these objects like this. The five simulated types compute gravity, but with simplifications.</p>
+    <ul>
+      <li>The color from the temperature, the darkening of the edge, the shape of binary stars from their masses, the bending of light and the pace of rotation come from the data.</li>
+      <li>The pattern of the gas, the eruptions, the tilt of almost everything and the star background are invented.</li>
+      <li>Black holes are computed without rotation, even if the real object spins. In a merger, adding the gravity of both is an approximation.</li>
+      <li>Time is almost never real: a pulsar is slowed down so it can be seen, and an orbit of months is sped up. <code>describir().ritmo</code> says by how much.</li>
+      <li>Sizes cannot be compared between objects: each one fills the canvas.</li>
+      <li>In a system, bodies are drawn much larger than to scale, and if the orbits are very different the distances are compressed. The orbits do come from the gravity among all of them.</li>
+      <li>The stars of a galaxy or a cluster are an invented sample with the published size, mass and rotation. In a collision, the stars have no mass of their own and the halos slow each other with an approximate formula: the first passage is reliable, the merger time can be off by 50%.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="fuentes" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes"><span lang="es">Fuentes de los datos</span><span lang="en">Data sources</span></h2>
+  <p><span lang="es">Valores publicados, recuperados el <span id="recuperado"></span>. Unos son mediciones y otros salen de modelos: cada fuente lo aclara.</span><span lang="en">Published values, retrieved on <span id="recuperado-en"></span>. Some are measurements and some come from models: each source explains which.</span></p>
+  <ul id="lista-fuentes" class="fuentes"></ul>
+</section>
+</div>
+</main>
+
+<footer class="pie">
+  <p>Alondra {{VERSION}}. <span lang="es">Licencia MIT.</span><span lang="en">MIT license.</span></p>
+  <p><a href="{{REPO}}/releases"><span lang="es">Versiones</span><span lang="en">Releases</span></a> <a href="{{REPO}}/blob/main/CHANGELOG.md"><span lang="es">Cambios</span><span lang="en">Changelog</span></a> <a href="{{REPO}}/blob/main/LICENCIAS.md"><span lang="es">Licencias</span><span lang="en">Licenses</span></a></p>
+</footer>
+<noscript><p class="sin-js">El visor necesita JavaScript. / The viewer needs JavaScript.</p></noscript>
+<script src="alondra.js"></script>
+<script src="datos.js"></script>
+<script src="sitio.js"></script>
+</body>
+</html>

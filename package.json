@@ -1,0 +1,37 @@
+{
+  "name": "alondra",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Estrellas, agujeros negros, galaxias y otros objetos del cielo en 3D a partir de sus datos, con simulación de su gravedad. WebGL directo, sin dependencias.",
+  "author": "Josafad Diaz Ramos (josarthas)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/josarthas/alondra.git" },
+  "homepage": "https://josarthas.github.io/alondra/",
+  "bugs": "https://github.com/josarthas/alondra/issues",
+  "main": "./alondra.js",
+  "module": "./alondra.mjs",
+  "types": "./alondra.d.ts",
+  "unpkg": "./alondra.js",
+  "jsdelivr": "./alondra.js",
+  "exports": {
+    ".": {
+      "import": { "types": "./alondra.d.mts", "default": "./alondra.mjs" },
+      "default": { "types": "./alondra.d.ts", "default": "./alondra.js" }
+    },
+    "./alondra.js": "./alondra.js",
+    "./esquema/*": "./esquema/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["alondra.js", "alondra.mjs", "alondra.d.ts", "alondra.d.mts", "esquema", "docs/API.md", "docs/API.en.md", "README.en.md", "CHANGELOG.md", "LICENCIAS.md"],
+  "sideEffects": false,
+  "scripts": {
+    "construir": "node scripts/construir.js && node scripts/esquema.js",
+    "sitio": "node scripts/sitio.js",
+    "test": "node scripts/probar.js",
+    "test:navegador": "node pruebas/navegador.js",
+    "test:paquete": "node scripts/paquete.js",
+    "prepublishOnly": "node scripts/probar.js && node scripts/paquete.js --sin-navegador"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["webgl", "astronomy", "star", "black-hole", "pulsar", "nebula", "supernova", "gaia", "shader", "visualization", "3d", "simulation", "gravity", "n-body", "galaxy", "solar-system"]
+}

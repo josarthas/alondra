@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Alondra · Ejemplos</title>
+<style>
+  :root { color-scheme: dark; --fondo: #07090d; --panel: #10151d; --borde: #2c3747; --texto: #e8ecf2; --suave: #a6b1c0; --acento: #f0b35c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) 24rem; background: var(--fondo); color: var(--texto); font: 1rem/1.5 system-ui, sans-serif; }
+  #escena { display: block; width: 100%; height: 100vh; position: sticky; top: 0; cursor: grab; }
+  #escena:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  aside { padding: 1.25rem; background: var(--panel); border-left: 1px solid var(--borde); }
+  h1 { margin: 0 0 .25rem; font-size: 1.35rem; }
+  h2 { margin: 1.25rem 0 .25rem; font-size: 1rem; }
+  p { margin: 0 0 1rem; color: var(--suave); }
+  label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+  select, textarea, button { font: inherit; color: inherit; background: var(--fondo); border: 1px solid var(--borde); border-radius: 4px; min-height: 2.75rem; }
+  select, textarea { width: 100%; padding: .5rem; }
+  textarea { font: .85rem/1.5 ui-monospace, Consolas, monospace; min-height: 12rem; resize: vertical; }
+  button { padding: 0 .9rem; cursor: pointer; }
+  button:hover { border-color: var(--acento); }
+  .fila { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  #estado { margin: .75rem 0 0; min-height: 1.5rem; color: var(--acento); }
+  ul { margin: 0; padding-left: 1.1rem; color: var(--suave); }
+  [hidden] { display: none !important; }
+  @media (max-width: 800px) {
+    body { display: block; }
+    #escena { height: 55vh; position: static; }
+    aside { border-left: 0; border-top: 1px solid var(--borde); }
+  }
+</style>
+</head>
+<body>
+<canvas id="escena" role="img" aria-label="Objeto en 3D. Se gira con las flechas."></canvas>
+<aside>
+  <h1>Alondra</h1>
+  <p data-t="intro"></p>
+  <label for="idioma" data-t="idioma"></label>
+  <select id="idioma"><option value="es">Español</option><option value="en">English</option></select>
+  <label for="ejemplo" data-t="ejemplo"></label>
+  <select id="ejemplo"></select>
+  <div class="fila">
+    <button id="pausa" type="button"></button>
+    <button id="vista" type="button"></button>
+    <button id="luz" type="button"></button>
+    <button id="imagen" type="button" data-t="imagen"></button>
+  </div>
+  <label for="datos" data-t="datos"></label>
+  <textarea id="datos" spellcheck="false"></textarea>
+  <div class="fila"><button id="dibujar" type="button" data-t="dibujar"></button></div>
+  <p id="estado" role="status"></p>
+  <h2 data-t="avisos"></h2>
+  <ul id="avisos"></ul>
+</aside>
+<script src="../alondra.js"></script>
+<script src="objetos.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const T = {
+    es: { intro: 'Objetos inventados, uno de cada tipo. Cambia los datos y vuelve a dibujar.', idioma: 'Idioma', ejemplo: 'Ejemplo', datos: 'Datos del objeto', dibujar: 'Dibujar', imagen: 'Guardar PNG', avisos: 'Qué se supone', pausar: 'Pausar', seguir: 'Reanudar', activa: 'Vista activa', natural: 'Vista natural', disco: 'Solo el disco', curva: 'Con luz curva', recta: 'Sin luz curva', json: 'Los datos no son JSON válido.' },
+    en: { intro: 'Made-up objects, one of each type. Edit the data and draw again.', idioma: 'Language', ejemplo: 'Example', datos: 'Object data', dibujar: 'Draw', imagen: 'Save PNG', avisos: 'What is assumed', pausar: 'Pause', seguir: 'Resume', activa: 'Active view', natural: 'Natural view', disco: 'Disk only', curva: 'Bent light', recta: 'Straight light', json: 'The data is not valid JSON.' }
+  };
+  const VISTAS = ['activa', 'natural', 'disco'];
+  let idioma = (navigator.language || 'es').startsWith('es') ? 'es' : 'en', escena = null, abriendo = null, turno = 0;
+
+  function rotular() {
+    const t = T[idioma], o = escena && escena.objeto;
+    document.documentElement.lang = idioma;
+    for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
+    $('idioma').value = idioma;
+    [...$('ejemplo').options].forEach((op, i) => { op.textContent = EJEMPLOS[i].nombre[idioma]; });
+    $('pausa').textContent = escena && escena.enPausa ? t.seguir : t.pausar;
+    $('vista').hidden = !o || o.tipo !== 'estrella';
+    $('vista').textContent = escena ? t[escena.vista] : '';
+    const avisos = o ? Alondra.describir(o, { idioma, vista: escena.vista, curvatura: escena.curvatura }).avisos : [];
+    $('luz').hidden = !avisos.some(a => a.clave === 'curvatura' || a.clave === 'sin-curvatura');
+    $('luz').textContent = escena && escena.curvatura ? t.curva : t.recta;
+    $('avisos').replaceChildren(...avisos.map(a => Object.assign(document.createElement('li'), { textContent: a.texto })));
+  }
+  async function dibujar() {
+    const mio = ++turno;
+    let objeto;
+    try { objeto = JSON.parse($('datos').value); } catch { $('estado').textContent = T[idioma].json; return; }
+    $('estado').textContent = '';
+    try {
+      while (!escena) {
+        if (abriendo) {
+          // Espera a que termine o falle el intento en curso antes de abrir o cambiar al último pedido.
+          try { await abriendo; } catch { /* Un fallo anterior no impide intentar el pedido nuevo. */ }
+          if (mio !== turno) return;
+        } else {
+          const intento = Alondra.crear($('escena'), objeto, { idioma, movimiento: true });
+          abriendo = intento;
+          try {
+            escena = await intento;
+          } finally {
+            if (abriendo === intento) abriendo = null;
+          }
+          if (mio !== turno) return;
+          rotular();
+          return;
+        }
+      }
+      if (mio !== turno) return;
+      await escena.cambiar(objeto);
+    } catch (error) {
+      if (mio !== turno) return;
+      // El error de escena.cambiar() viene en el idioma inicial de la escena; se traduce al idioma activo.
+      const texto = error?.codigo && (
+        (error.motivo && Alondra.frase(`error-${error.codigo}-${error.motivo}`, idioma))
+        || Alondra.frase('error-' + error.codigo, idioma)
+      );
+      $('estado').textContent = texto ? texto + (error.faltan ? ' ' + error.faltan.join(', ') : '') : (error?.message || String(error));
+    }
+    if (mio === turno) rotular();
+  }
+  function elegir() {
+    const { id, nombre, ...objeto } = EJEMPLOS[$('ejemplo').selectedIndex];
+    $('datos').value = JSON.stringify(objeto, null, 2);
+    return dibujar();
+  }
+  $('ejemplo').append(...EJEMPLOS.map(() => document.createElement('option')));
+  $('ejemplo').addEventListener('change', elegir);
+  $('dibujar').addEventListener('click', dibujar);
+  $('idioma').addEventListener('change', () => { idioma = $('idioma').value; $('estado').textContent = ''; rotular(); });
+  $('pausa').addEventListener('click', () => { if (escena) escena.pausar(!escena.enPausa); rotular(); });
+  $('vista').addEventListener('click', () => { escena.ver(VISTAS[(VISTAS.indexOf(escena.vista) + 1) % 3]); rotular(); });
+  $('luz').addEventListener('click', () => { escena.curvar(!escena.curvatura); rotular(); });
+  $('imagen').addEventListener('click', () => {
+    const foto = escena && escena.imagen(1920, 1080, '#000');
+    if (foto) foto.toBlob(b => {
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'alondra.png' });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  });
+  rotular();
+  elegir();
+</script>
+</body>
+</html>

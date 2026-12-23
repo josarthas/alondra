@@ -1,0 +1,730 @@
+{
+ "version": 1,
+ "descripcion": "Campos de «datos» que la biblioteca entiende. El nombre lleva la unidad. «rango» sirve para controles de interfaz: no es un límite físico ni se valida. Lo que se admite está en la descripción de cada campo de objeto.schema.json.",
+ "constantes": {
+  "nota": "Valores que usan los cálculos. Forman parte del contrato con otras versiones.",
+  "T_SOL": [5772, "K"],
+  "LOGG_SOL": [4.438, "dex cgs"],
+  "RSOL_KM": [695700, "km"],
+  "UA_KM": [149597870.7, "km"],
+  "PC_KM": [30856776000000, "km"],
+  "ANIO_S": [31557600, "s"],
+  "LSOL_ERG_S": [3.828e+33, "erg/s"],
+  "RS_SOL_KM": [2.95325, "km"],
+  "INERCIA_NEUTRONES": [1e+45, "g cm²"]
+ },
+ "campos": {
+  "gaia_source_id": {
+   "valor": "identificador",
+   "es": "Identificador de Gaia",
+   "en": "Gaia identifier",
+   "tipos": ["estrella", "pulsar", "magnetar", "agujero", "cuasar", "enana", "marron", "joven", "pulsante", "doble", "nova", "supernova", "extrema", "planetaria", "fusion", "sistema"]
+  },
+  "teff_k": {
+   "valor": "numero",
+   "unidad": "K",
+   "simbolo": "K",
+   "es": "Temperatura efectiva",
+   "en": "Effective temperature",
+   "rango": [250, 200000],
+   "escala": "log",
+   "tipos": ["estrella", "enana", "marron", "pulsante", "doble", "nova", "extrema", "planetaria"]
+  },
+  "teff2_k": {
+   "valor": "numero",
+   "unidad": "K",
+   "simbolo": "K",
+   "es": "Temperatura de la compañera",
+   "en": "Companion temperature",
+   "rango": [1500, 60000],
+   "escala": "log",
+   "tipos": ["doble", "nova"]
+  },
+  "teff_min_k": {
+   "valor": "numero",
+   "unidad": "K",
+   "simbolo": "K",
+   "es": "Temperatura mínima",
+   "en": "Minimum temperature",
+   "rango": [250, 60000],
+   "escala": "log",
+   "tipos": ["marron", "pulsante"]
+  },
+  "teff_max_k": {
+   "valor": "numero",
+   "unidad": "K",
+   "simbolo": "K",
+   "es": "Temperatura máxima",
+   "en": "Maximum temperature",
+   "rango": [250, 60000],
+   "escala": "log",
+   "tipos": ["marron", "pulsante"]
+  },
+  "teff_minima_k": {
+   "valor": "numero",
+   "unidad": "K",
+   "simbolo": "K",
+   "es": "Temperatura: cota inferior",
+   "en": "Temperature: lower bound",
+   "rango": [30000, 250000],
+   "escala": "log",
+   "tipos": ["planetaria"]
+  },
+  "logg_cgs": {
+   "valor": "numero",
+   "unidad": "log10(cm/s²)",
+   "simbolo": "dex",
+   "es": "Gravedad superficial",
+   "en": "Surface gravity",
+   "rango": [-0.5, 5.5],
+   "escala": "lineal",
+   "tipos": ["estrella"]
+  },
+  "masa_msol": {
+   "valor": "numero",
+   "unidad": "M☉",
+   "simbolo": "M☉",
+   "es": "Masa",
+   "en": "Mass",
+   "rango": [0.08, 10000000000],
+   "escala": "log",
+   "tipos": ["estrella", "agujero", "cuasar", "enana", "joven", "doble", "nova", "extrema", "fusion", "cumulo", "galaxia", "colision", "disrupcion"]
+  },
+  "masa2_msol": {
+   "valor": "numero",
+   "unidad": "M☉",
+   "simbolo": "M☉",
+   "es": "Masa de la compañera",
+   "en": "Companion mass",
+   "rango": [0.08, 150],
+   "escala": "log",
+   "tipos": ["doble", "nova", "fusion", "colision", "disrupcion"]
+  },
+  "masa_total_msol": {
+   "valor": "numero",
+   "unidad": "M☉",
+   "simbolo": "M☉",
+   "es": "Masa total",
+   "en": "Total mass",
+   "rango": [1, 300],
+   "escala": "log",
+   "tipos": ["fusion"]
+  },
+  "masa_final_msol": {
+   "valor": "numero",
+   "unidad": "M☉",
+   "simbolo": "M☉",
+   "es": "Masa final",
+   "en": "Final mass",
+   "rango": [1, 300],
+   "escala": "log",
+   "tipos": ["fusion"]
+  },
+  "radio_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Radio",
+   "en": "Radius",
+   "rango": [0.005, 1500],
+   "escala": "log",
+   "tipos": ["estrella", "enana", "marron", "pulsante", "doble", "nova", "extrema"]
+  },
+  "radio2_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Radio de la compañera",
+   "en": "Companion radius",
+   "rango": [0.05, 200],
+   "escala": "log",
+   "tipos": ["doble", "nova", "disrupcion"]
+  },
+  "radio_min_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Radio mínimo",
+   "en": "Minimum radius",
+   "rango": [1, 1500],
+   "escala": "log",
+   "tipos": ["pulsante"]
+  },
+  "radio_max_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Radio máximo",
+   "en": "Maximum radius",
+   "rango": [1, 1500],
+   "escala": "log",
+   "tipos": ["pulsante"]
+  },
+  "radio_previo_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Radio antes de explotar",
+   "en": "Radius before the explosion",
+   "rango": [1, 1500],
+   "escala": "log",
+   "tipos": ["supernova"]
+  },
+  "radio_km": {
+   "valor": "numero",
+   "unidad": "km",
+   "simbolo": "km",
+   "es": "Radio",
+   "en": "Radius",
+   "rango": [1000, 20000],
+   "escala": "lineal",
+   "tipos": ["enana"]
+  },
+  "radio_pc": {
+   "valor": "numero",
+   "unidad": "pc",
+   "simbolo": "pc",
+   "es": "Radio",
+   "en": "Radius",
+   "rango": [0.01, 50],
+   "escala": "log",
+   "tipos": ["supernova", "planetaria", "cumulo"]
+  },
+  "radio_arcmin": {
+   "valor": "numero",
+   "unidad": "arcmin",
+   "simbolo": "′",
+   "es": "Radio angular",
+   "en": "Angular radius",
+   "rango": [0.01, 60],
+   "escala": "log",
+   "tipos": ["supernova", "planetaria"]
+  },
+  "anillo_cm": {
+   "valor": "numero",
+   "unidad": "cm",
+   "simbolo": "cm",
+   "es": "Radio del anillo",
+   "en": "Ring radius",
+   "rango": [10000000000000000, 10000000000000000000],
+   "escala": "log",
+   "tipos": ["supernova"]
+  },
+  "anillo_uas": {
+   "valor": "numero",
+   "unidad": "µas",
+   "simbolo": "µas",
+   "es": "Diámetro angular del anillo",
+   "en": "Angular diameter of the ring",
+   "rango": [1, 100],
+   "escala": "lineal",
+   "tipos": ["agujero"]
+  },
+  "disco_ua": {
+   "valor": "numero",
+   "unidad": "ua",
+   "simbolo": "au",
+   "es": "Radio del disco",
+   "en": "Disk radius",
+   "rango": [5, 500],
+   "escala": "log",
+   "tipos": ["joven"]
+  },
+  "diametro_mas": {
+   "valor": "numero",
+   "unidad": "mas",
+   "simbolo": "mas",
+   "es": "Diámetro angular",
+   "en": "Angular diameter",
+   "rango": [0.01, 60],
+   "escala": "log",
+   "tipos": ["pulsante"]
+  },
+  "luminosidad_lsol": {
+   "valor": "numero",
+   "unidad": "L☉",
+   "simbolo": "L☉",
+   "es": "Luminosidad",
+   "en": "Luminosity",
+   "rango": [0.0001, 1000000000000000],
+   "escala": "log",
+   "tipos": ["estrella", "agujero", "cuasar", "extrema", "planetaria"]
+  },
+  "pico_erg_s": {
+   "valor": "numero",
+   "unidad": "erg/s",
+   "simbolo": "erg/s",
+   "es": "Luminosidad máxima",
+   "en": "Peak luminosity",
+   "rango": [1e+38, 1e+54],
+   "escala": "log",
+   "tipos": ["agujero", "supernova", "fusion"]
+  },
+  "energia_min_erg": {
+   "valor": "numero",
+   "unidad": "erg",
+   "simbolo": "erg",
+   "es": "Energía: cota inferior",
+   "en": "Energy: lower bound",
+   "rango": [1e+48, 1e+55],
+   "escala": "log",
+   "tipos": ["fusion"]
+  },
+  "periodo_s": {
+   "valor": "numero",
+   "unidad": "s",
+   "simbolo": "s",
+   "es": "Periodo de giro",
+   "en": "Spin period",
+   "rango": [0.0014, 1000],
+   "escala": "log",
+   "tipos": ["pulsar", "magnetar", "enana"]
+  },
+  "periodo_derivada": {
+   "valor": "numero",
+   "unidad": "s/s",
+   "simbolo": "s/s",
+   "es": "Frenado del giro",
+   "en": "Period derivative",
+   "rango": [1e-21, 1e-09],
+   "escala": "log",
+   "tipos": ["pulsar", "magnetar"]
+  },
+  "frecuencia_hz": {
+   "valor": "numero",
+   "unidad": "Hz",
+   "simbolo": "Hz",
+   "es": "Frecuencia de giro",
+   "en": "Spin frequency",
+   "rango": [0.001, 716],
+   "escala": "log",
+   "tipos": ["pulsar", "magnetar"]
+  },
+  "frecuencia_derivada": {
+   "valor": "numero",
+   "unidad": "Hz/s",
+   "simbolo": "Hz/s",
+   "es": "Cambio de la frecuencia (negativo si frena)",
+   "en": "Frequency derivative (negative when slowing)",
+   "rango": [-1e-09, 0],
+   "escala": "lineal",
+   "tipos": ["pulsar", "magnetar"]
+  },
+  "periodo_orbital_d": {
+   "valor": "numero",
+   "unidad": "d",
+   "simbolo": "d",
+   "es": "Periodo orbital",
+   "en": "Orbital period",
+   "rango": [0.05, 1000],
+   "escala": "log",
+   "tipos": ["doble", "nova", "agujero", "extrema", "fusion"]
+  },
+  "separacion_rsol": {
+   "valor": "numero",
+   "unidad": "R☉",
+   "simbolo": "R☉",
+   "es": "Separación entre las dos",
+   "en": "Separation",
+   "rango": [1, 10000],
+   "escala": "log",
+   "tipos": ["doble", "nova"]
+  },
+  "periodo_pulso_d": {
+   "valor": "numero",
+   "unidad": "d",
+   "simbolo": "d",
+   "es": "Periodo de pulsación",
+   "en": "Pulsation period",
+   "rango": [0.05, 1000],
+   "escala": "log",
+   "tipos": ["pulsante"]
+  },
+  "edad_anios": {
+   "valor": "numero",
+   "unidad": "año juliano",
+   "simbolo": "a",
+   "es": "Edad característica",
+   "en": "Characteristic age",
+   "rango": [1, 10000000000],
+   "escala": "log",
+   "tipos": ["pulsar", "magnetar", "cumulo"]
+  },
+  "campo_g": {
+   "valor": "numero",
+   "unidad": "G",
+   "simbolo": "G",
+   "es": "Campo magnético",
+   "en": "Magnetic field",
+   "rango": [1000, 2000000000000000],
+   "escala": "log",
+   "tipos": ["enana", "pulsar", "magnetar"]
+  },
+  "campo_max_g": {
+   "valor": "numero",
+   "unidad": "G",
+   "simbolo": "G",
+   "es": "Campo magnético máximo",
+   "en": "Maximum magnetic field",
+   "rango": [1000, 1000000000],
+   "escala": "log",
+   "tipos": ["enana"]
+  },
+  "velocidad_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de expansión",
+   "en": "Expansion speed",
+   "rango": [100, 200000],
+   "escala": "log",
+   "tipos": ["supernova", "nova", "fusion"]
+  },
+  "velocidad_max_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad máxima",
+   "en": "Maximum speed",
+   "rango": [100, 30000],
+   "escala": "log",
+   "tipos": ["supernova", "nova"]
+  },
+  "velocidad_giro_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de giro en el ecuador",
+   "en": "Equatorial rotation speed",
+   "rango": [10, 600],
+   "escala": "lineal",
+   "tipos": ["extrema"]
+  },
+  "expansion_pct": {
+   "valor": "numero",
+   "unidad": "%/año",
+   "simbolo": "%/a",
+   "es": "Crecimiento anual",
+   "en": "Yearly growth",
+   "rango": [0.001, 10],
+   "escala": "log",
+   "tipos": ["supernova"]
+  },
+  "achatamiento": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Radio ecuatorial entre polar",
+   "en": "Equatorial over polar radius",
+   "rango": [1, 1.5],
+   "escala": "lineal",
+   "tipos": ["extrema"]
+  },
+  "espin_min": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Espín: cota inferior",
+   "en": "Spin: lower bound",
+   "rango": [0, 0.998],
+   "escala": "lineal",
+   "tipos": ["agujero"]
+  },
+  "planeta_radios": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Radio del planeta, en radios de la enana",
+   "en": "Planet radius, in white dwarf radii",
+   "rango": [0.1, 12],
+   "escala": "lineal",
+   "tipos": ["enana"]
+  },
+  "corrimiento": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "z",
+   "es": "Corrimiento al rojo",
+   "en": "Redshift",
+   "rango": [0, 10],
+   "escala": "lineal",
+   "tipos": ["cuasar", "fusion"]
+  },
+  "distancia_pc": {
+   "valor": "numero",
+   "unidad": "pc",
+   "simbolo": "pc",
+   "es": "Distancia",
+   "en": "Distance",
+   "rango": [1, 10000000000],
+   "escala": "log",
+   "tipos": ["estrella", "pulsar", "magnetar", "agujero", "cuasar", "enana", "marron", "joven", "pulsante", "doble", "nova", "supernova", "extrema", "planetaria", "fusion", "sistema", "cumulo", "galaxia", "colision", "disrupcion"]
+  },
+  "paralaje_mas": {
+   "valor": "numero",
+   "unidad": "mas",
+   "simbolo": "mas",
+   "es": "Paralaje",
+   "en": "Parallax",
+   "rango": [0.01, 800],
+   "escala": "log",
+   "tipos": ["estrella", "pulsar", "magnetar", "agujero", "cuasar", "enana", "marron", "joven", "pulsante", "doble", "nova", "supernova", "extrema", "planetaria", "fusion", "sistema", "cumulo"]
+  },
+  "clase": {
+   "valor": "texto",
+   "es": "Clase de supernova",
+   "en": "Supernova class",
+   "tipos": ["supernova"]
+  },
+  "cinturon_min_ua": {
+   "valor": "numero",
+   "unidad": "ua",
+   "simbolo": "ua",
+   "es": "Borde interior del cinturón",
+   "en": "Inner edge of the belt",
+   "rango": [0.01, 100],
+   "escala": "log",
+   "tipos": ["sistema"]
+  },
+  "cinturon_max_ua": {
+   "valor": "numero",
+   "unidad": "ua",
+   "simbolo": "ua",
+   "es": "Borde exterior del cinturón",
+   "en": "Outer edge of the belt",
+   "rango": [0.02, 200],
+   "escala": "log",
+   "tipos": ["sistema"]
+  },
+  "estrellas": {
+   "valor": "numero",
+   "unidad": "cuenta",
+   "simbolo": "",
+   "es": "Número de estrellas",
+   "en": "Number of stars",
+   "rango": [20, 2000000],
+   "escala": "log",
+   "tipos": ["cumulo"]
+  },
+  "radio_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Radio visible",
+   "en": "Visible radius",
+   "rango": [1, 60],
+   "escala": "log",
+   "tipos": ["galaxia", "colision"]
+  },
+  "radio2_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Radio visible de la segunda",
+   "en": "Visible radius of the second",
+   "rango": [1, 60],
+   "escala": "log",
+   "tipos": ["colision"]
+  },
+  "escala_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Escala del disco",
+   "en": "Disk scale length",
+   "rango": [0.3, 15],
+   "escala": "log",
+   "tipos": ["galaxia", "colision"]
+  },
+  "escala2_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Escala del disco de la segunda",
+   "en": "Disk scale length of the second",
+   "rango": [0.3, 15],
+   "escala": "log",
+   "tipos": ["colision"]
+  },
+  "rotacion_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de giro",
+   "en": "Rotation speed",
+   "rango": [30, 400],
+   "escala": "lineal",
+   "tipos": ["galaxia", "colision"]
+  },
+  "rotacion2_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de giro de la segunda",
+   "en": "Rotation speed of the second",
+   "rango": [30, 400],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "brazos": {
+   "valor": "numero",
+   "unidad": "cuenta",
+   "simbolo": "",
+   "es": "Número de brazos",
+   "en": "Number of arms",
+   "rango": [1, 6],
+   "escala": "lineal",
+   "tipos": ["galaxia"]
+  },
+  "paso_gr": {
+   "valor": "numero",
+   "unidad": "grado",
+   "simbolo": "°",
+   "es": "Inclinación de los brazos",
+   "en": "Pitch angle of the arms",
+   "rango": [5, 45],
+   "escala": "lineal",
+   "tipos": ["galaxia"]
+  },
+  "barra_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Semieje de la barra",
+   "en": "Bar half-length",
+   "rango": [0.5, 12],
+   "escala": "lineal",
+   "tipos": ["galaxia"]
+  },
+  "bulbo": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Parte de la luz en el bulbo",
+   "en": "Share of light in the bulge",
+   "rango": [0, 0.8],
+   "escala": "lineal",
+   "tipos": ["galaxia"]
+  },
+  "elipticidad": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Elipticidad",
+   "en": "Ellipticity",
+   "rango": [0, 0.7],
+   "escala": "lineal",
+   "tipos": ["galaxia"]
+  },
+  "pericentro_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Distancia del primer paso",
+   "en": "Distance at first passage",
+   "rango": [1, 60],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "excentricidad": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Excentricidad del encuentro",
+   "en": "Eccentricity of the encounter",
+   "rango": [0.5, 2],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "inclinacion_gr": {
+   "valor": "numero",
+   "unidad": "grado",
+   "simbolo": "°",
+   "es": "Inclinación del disco",
+   "en": "Disk inclination",
+   "rango": [0, 180],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "periastro_gr": {
+   "valor": "numero",
+   "unidad": "grado",
+   "simbolo": "°",
+   "es": "Ángulo del nodo al pericentro",
+   "en": "Angle from node to pericenter",
+   "rango": [0, 360],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "inclinacion2_gr": {
+   "valor": "numero",
+   "unidad": "grado",
+   "simbolo": "°",
+   "es": "Inclinación del disco de la segunda",
+   "en": "Disk inclination of the second",
+   "rango": [0, 180],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "periastro2_gr": {
+   "valor": "numero",
+   "unidad": "grado",
+   "simbolo": "°",
+   "es": "Ángulo del nodo al pericentro de la segunda",
+   "en": "Angle from node to pericenter of the second",
+   "rango": [0, 360],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "separacion_kpc": {
+   "valor": "numero",
+   "unidad": "kpc",
+   "simbolo": "kpc",
+   "es": "Separación actual",
+   "en": "Current separation",
+   "rango": [20, 1000],
+   "escala": "log",
+   "tipos": ["colision"]
+  },
+  "velocidad_radial_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de acercamiento (negativa)",
+   "en": "Approach speed (negative)",
+   "rango": [-600, 100],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "velocidad_tangencial_kms": {
+   "valor": "numero",
+   "unidad": "km/s",
+   "simbolo": "km/s",
+   "es": "Velocidad de lado",
+   "en": "Sideways speed",
+   "rango": [0, 400],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "tiempo_ma": {
+   "valor": "numero",
+   "unidad": "Ma",
+   "simbolo": "Ma",
+   "es": "Momento de la imagen fija",
+   "en": "Still-image time",
+   "rango": [0, 1500],
+   "escala": "lineal",
+   "tipos": ["colision"]
+  },
+  "penetracion": {
+   "valor": "numero",
+   "unidad": "razón",
+   "simbolo": "",
+   "es": "Penetración: radio de marea entre pericentro",
+   "en": "Penetration: tidal radius over pericenter",
+   "rango": [1, 5],
+   "escala": "lineal",
+   "tipos": ["disrupcion"]
+  }
+ }
+}

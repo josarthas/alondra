@@ -1,0 +1,108 @@
+{
+ "sol": [
+  "masa_msol",
+  "luminosidad_lsol"
+ ],
+ "sirio": [
+  "luminosidad_lsol"
+ ],
+ "betelgeuse": [],
+ "cygnus-x1": [
+  "distancia_pc"
+ ],
+ "m87": [
+  "distancia_pc",
+  "anillo_uas"
+ ],
+ "gaia-bh1": [
+  "masa_msol",
+  "distancia_pc",
+  "periodo_orbital_d"
+ ],
+ "3c-273": [
+  "masa_msol",
+  "distancia_pc"
+ ],
+ "cangrejo": [
+  "paralaje_mas"
+ ],
+ "sgr-1806-20": [
+  "periodo_derivada",
+  "edad_anios",
+  "distancia_pc"
+ ],
+ "40-eridani-b": [
+  "radio_rsol",
+  "masa_msol",
+  "paralaje_mas"
+ ],
+ "luhman-16-b": [
+  "paralaje_mas"
+ ],
+ "tw-hydrae": [
+  "disco_ua",
+  "paralaje_mas"
+ ],
+ "mira": [
+  "distancia_pc"
+ ],
+ "algol": [
+  "paralaje_mas"
+ ],
+ "ss-cygni": [
+  "paralaje_mas"
+ ],
+ "vfts-352": [
+  "distancia_pc"
+ ],
+ "t-crb": [
+  "radio2_rsol",
+  "paralaje_mas"
+ ],
+ "tycho": [
+  "radio_pc",
+  "distancia_pc"
+ ],
+ "sn-1987a": [
+  "anillo_cm",
+  "velocidad_kms",
+  "distancia_pc"
+ ],
+ "achernar": [
+  "radio_rsol",
+  "masa_msol",
+  "paralaje_mas"
+ ],
+ "m57": [
+  "luminosidad_lsol",
+  "radio_arcmin",
+  "paralaje_mas"
+ ],
+ "gw150914": [
+  "distancia_pc"
+ ],
+ "gw170817": [
+  "pico_erg_s",
+  "velocidad_kms",
+  "distancia_pc"
+ ],
+ "sistema-solar": [],
+ "trappist-1": [],
+ "estrellas-s": [],
+ "47-tucanae": [
+  "distancia_pc"
+ ],
+ "m13": [
+  "distancia_pc"
+ ],
+ "omega-centauri": [
+  "distancia_pc"
+ ],
+ "via-lactea": [],
+ "m74": [],
+ "ngc-1300": [],
+ "ratones": [],
+ "antenas": [],
+ "via-lactea-andromeda": [],
+ "at2019qiz": []
+}
