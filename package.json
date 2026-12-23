@@ -1,7 +1,7 @@
 {
   "name": "alondra",
   "version": "0.5.0",
-  "description": "Estrellas, agujeros negros, galaxias y otros objetos del cielo en 3D a partir de sus datos, con simulación de su gravedad. WebGL directo, sin dependencias.",
+  "description": "Biblioteca de JavaScript que dibuja en 3D estrellas, agujeros negros, galaxias y otros objetos del cielo a partir de sus datos y simula su gravedad. WebGL directo, sin dependencias.",
   "author": "Josafad Diaz Ramos (josarthas)",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/josarthas/alondra.git" },
