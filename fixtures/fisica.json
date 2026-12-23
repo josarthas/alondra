@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "descripcion": "Casos de prueba de la física de Alondra calculados de forma independiente en Python para validar JS y Godot.",
+  "descripcion": "Casos de prueba de la física de Alondra calculados de forma independiente en Python para validar cualquier implementación.",
   "casos": [
     {
       "id": "completar_solar",

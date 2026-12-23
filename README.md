@@ -131,7 +131,7 @@ La `clase` de cada aviso es `calculado`, `supuesto` (faltaba el dato), `ilustrat
 
 - [API completa](docs/API.md), con un [glosario](docs/API.md#palabras-que-conviene-conocer)
 - [Cambios](CHANGELOG.md), [licencias](LICENCIAS.md) y [cómo colaborar](https://github.com/josarthas/alondra/blob/main/CONTRIBUTING.md)
-- [Esquema de datos, casos de prueba y notas para llevarla a Godot](https://github.com/josarthas/alondra/blob/main/docs/GODOT.md)
+- [Esquema de datos](https://github.com/josarthas/alondra/blob/main/esquema/objeto.schema.json) y [casos de prueba de la física](https://github.com/josarthas/alondra/blob/main/fixtures/README.md)
 - [`ejemplos/index.html`](https://github.com/josarthas/alondra/blob/main/ejemplos/index.html): un ejemplo inventado de cada tipo. [`ejemplos/reales.json`](https://github.com/josarthas/alondra/blob/main/ejemplos/reales.json): 36 objetos reales con sus fuentes.
 
 ## Límites
@@ -143,7 +143,7 @@ La `clase` de cada aviso es `calculado`, `supuesto` (faltaba el dato), `ilustrat
 
 ## Cómo se hizo
 
-El autor es Josafad Diaz Ramos (josarthas), que decidió el rumbo, el alcance y cada versión. Usó agentes de inteligencia artificial como equipo de trabajo:
+Se usaron agentes de IA como equipo de trabajo:
 
 - **Claude** (Anthropic), como coordinador: planear, repartir encargos, programar, investigar con fuentes e integrar.
 - **Codex** (OpenAI), como programador y auditor: programar, probar y revisar la física y la API.

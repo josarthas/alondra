@@ -908,7 +908,7 @@ def construir_casos(*, informar_resolucion: bool = False) -> list[dict]:
 def construir_documento(*, informar_resolucion: bool = False) -> dict:
     return {
         "version": 1,
-        "descripcion": "Casos de prueba de la física de Alondra calculados de forma independiente en Python para validar JS y Godot.",
+        "descripcion": "Casos de prueba de la física de Alondra calculados de forma independiente en Python para validar cualquier implementación.",
         "casos": construir_casos(informar_resolucion=informar_resolucion),
     }
 

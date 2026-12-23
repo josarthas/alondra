@@ -140,7 +140,7 @@ Here `recibidos` are the input fields used, `calculados` are derived values (`ho
 
 - [Full API](docs/API.en.md), with a [glossary](docs/API.en.md#terms-worth-knowing)
 - [Changelog](CHANGELOG.md), [licenses](LICENCIAS.md), and [how to contribute](https://github.com/josarthas/alondra/blob/main/CONTRIBUTING.md) (in Spanish)
-- [Data schema, test cases, and notes for porting to Godot](https://github.com/josarthas/alondra/blob/main/docs/GODOT.md) (in Spanish)
+- [Data schema](https://github.com/josarthas/alondra/blob/main/esquema/objeto.schema.json) and [physics test cases](https://github.com/josarthas/alondra/blob/main/fixtures/README.md) (in Spanish)
 - [`ejemplos/index.html`](https://github.com/josarthas/alondra/blob/main/ejemplos/index.html): an invented example of each type. [`ejemplos/reales.json`](https://github.com/josarthas/alondra/blob/main/ejemplos/reales.json): 36 real objects with their sources.
 
 ## Limits
@@ -152,7 +152,7 @@ Here `recibidos` are the input fields used, `calculados` are derived values (`ho
 
 ## How it was made
 
-The author is Josafad Diaz Ramos (josarthas), who set the direction, the scope, and each version. AI agents were used as a working team:
+AI agents were used as a working team:
 
 - **Claude** (Anthropic), as coordinator: planning, assigning tasks, programming, sourced research, and integration.
 - **Codex** (OpenAI), as programmer and auditor: programming, testing, and reviewing the physics and the API.

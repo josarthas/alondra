@@ -2,7 +2,7 @@
 
 Hay dos archivos: `fisica.json`, con las funciones de estrellas y parejas, y `simulacion.json`, con las simulaciones.
 
-Los casos de `fisica.json` están calculados de forma independiente en Python (`scripts/fixtures.py`) a partir de las definiciones físicas del contrato. Sirven para validar la implementación actual en JavaScript y una futura implementación en Godot.
+Los casos de `fisica.json` están calculados de forma independiente en Python (`scripts/fixtures.py`) a partir de las definiciones físicas del contrato. Sirven para validar la biblioteca o cualquier otra implementación de las mismas fórmulas.
 
 ## Formato de `fisica.json`
 
@@ -68,10 +68,3 @@ python scripts/fixtures_simulacion.py --comprobar
 node pruebas/fixtures.test.js
 node pruebas/simulacion.test.js
 ```
-
-## Uso desde GDScript (Godot)
-
-- Lee `fisica.json` con `FileAccess.get_file_as_string(...)` y decodifícalo con `JSON.parse_string(texto)`.
-- `JSON.parse_string` devuelve `float` de 64 bits para cualquier número JSON (incluidos valores sin punto decimal como `1` o `5772`). Evita convertir a `int` antes de comparar y ten en cuenta que, si pasas colores a `Color` o vectores 3D de Godot (32 bits), las componentes pasan a precisión simple (`~1e-6`).
-- Los identificadores (`id`, `funcion`, `clase` y eventuales `source_id`) llegan como `String`; consérvalos siempre como `String`.
-- Al comparar un `Dictionary` esperado: si está vacío (`esperado.is_empty()`), exige `actual.is_empty()`; en caso contrario, recorre únicamente las claves de `esperado` y aplica `abs(actual - esperado) <= tolerancia["absoluta"] + tolerancia["relativa"] * abs(esperado)`.
