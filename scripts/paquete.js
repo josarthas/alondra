@@ -9,7 +9,9 @@ const trabajo = fs.mkdtempSync(path.join(os.tmpdir(), 'alondra-paquete-'));
 const NPM = [process.env.npm_execpath, path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'),
   path.join(path.dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js')].find(r => r && r.endsWith('npm-cli.js') && fs.existsSync(r));
 if (!NPM) throw new Error('No se encontró npm junto a Node');
-const npm = (args, cwd) => execFileSync(process.execPath, [NPM, ...args], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+// Al ensayar con «npm publish --dry-run», npm hereda esa opción a estas órdenes y no crearían el paquete.
+const { npm_config_dry_run: _, ...entornoNpm } = process.env;
+const npm = (args, cwd) => execFileSync(process.execPath, [NPM, ...args], { cwd, env: entornoNpm, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const nodo = (args, cwd) => execFileSync(process.execPath, args, { cwd, encoding: 'utf8' }).trim();
 
 (async () => {
