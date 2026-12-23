@@ -1,5 +1,4 @@
 # Solo a mano y solo desde una etiqueta. Usa la publicación de confianza de npm: no guarda claves.
-# Mientras package.json diga "private": true, npm se niega a publicar.
 name: Publicar en npm
 on:
   workflow_dispatch:

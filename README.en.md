@@ -6,15 +6,15 @@ Draws stars, black holes, pulsars, nebulae, and other celestial objects in 3D fr
 
 Eight real objects drawn by the library from their data. They are recreations, not photographs. **[Try it on the demo page](https://josarthas.github.io/alondra/)**: 36 real objects with data you can change.
 
-Version 0.5.0. Not published on npm yet. [Español](README.md)
+Version 0.5.0. [Español](README.md)
 
 ## Install
 
 Pick one:
 
 - **A single file.** Download [`alondra.js`](alondra.js) and place it next to your page. No server or connection needed.
-- **npm**, once published: `npm install alondra`, then `import { crear } from 'alondra'` or `const { crear } = require('alondra')`. Do not mix both in one application: you would load the library twice.
-- **CDN**, once published on npm:
+- **npm.** `npm install alondra`, then `import { crear } from 'alondra'` or `const { crear } = require('alondra')`. Do not mix both in one application: you would load the library twice.
+- **CDN.** Nothing to download, needs a connection:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/alondra@0.5.0/alondra.js"></script>

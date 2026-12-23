@@ -6,15 +6,15 @@ Dibuja en 3D estrellas, agujeros negros, púlsares, nebulosas y otros objetos de
 
 Ocho objetos reales dibujados por la biblioteca a partir de sus datos. Son recreaciones, no fotografías. **[Pruébala en la página de demostración](https://josarthas.github.io/alondra/)**: 36 objetos reales con datos que puedes cambiar.
 
-Versión 0.5.0. Todavía no está publicada en npm. [English](README.en.md)
+Versión 0.5.0. [English](README.en.md)
 
 ## Instalar
 
 Elige una:
 
 - **Un archivo.** Descarga [`alondra.js`](alondra.js) y ponlo junto a tu página. No hace falta servidor ni conexión.
-- **npm**, cuando se publique: `npm install alondra`, y luego `import { crear } from 'alondra'` o `const { crear } = require('alondra')`. No mezcles las dos formas en una misma aplicación: cargarías la biblioteca dos veces.
-- **CDN**, cuando se publique en npm:
+- **npm.** `npm install alondra`, y luego `import { crear } from 'alondra'` o `const { crear } = require('alondra')`. No mezcles las dos formas en una misma aplicación: cargarías la biblioteca dos veces.
+- **CDN.** Sin descargar nada, con conexión:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/alondra@0.5.0/alondra.js"></script>
