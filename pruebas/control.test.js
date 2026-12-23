@@ -485,9 +485,15 @@ async function sucesos(accion) {
   };
   e.canvas.addEventListener('alondra:suceso', alChocar);
   escena.correr(1000);
-  e.paso();
-  const antes = e.dibujados;
-  e.paso();
+  // Con el reloj quieto, un equipo lento no agota el tiempo de cálculo por cuadro y el choque cae siempre en el segundo.
+  const reloj = Date.now, instante = reloj();
+  let antes;
+  Date.now = () => instante;
+  try {
+    e.paso();
+    antes = e.dibujados;
+    e.paso();
+  } finally { Date.now = reloj; }
   assert.equal(recibidos.length, 1, 'se emitió el choque');
   assert.deepEqual(recibidos[0], { tipo: 'choque', tiempo: recibidos[0].tiempo, queda: 'a', absorbido: 'b' });
   assert.ok(recibidos[0].tiempo > 0);
@@ -1493,8 +1499,11 @@ process.once('beforeExit', codigo => {
   await datoPerdido();
   await encima();
   await cuerposQueRotan();
+  // Aparte: esperan a que compile, y con las demás ocupando el proceso agotarían ese plazo en un equipo lento.
+  await cambioPendiente();
+  await cambioPendiente(true);
   const contratos = [sucesos, () => sucesos('destruir'), () => sucesos('cambiar'), sucesosTrasReemplazar, destruirAlRecuperar,
-    cambioPendiente, () => cambioPendiente(true), cambioOculto, buscarMomento, buscarCercaDeCero, cuerposOmitidosAlActualizar,
+    cambioOculto, buscarMomento, buscarCercaDeCero, cuerposOmitidosAlActualizar,
     ritmoDeLaEscena, ritmoDeLaDisrupcion,
     capturaOcultoCambioMotor, velocidadAlCambiar, irSueltaSeguidoAbsorbido, congelarNoPausa, pausaAlCambiarMotor, irOlvidaLoPendiente,
     ...[sol, agujero, sistema].flatMap(o => [() => atributosWebGL(o), () => erroresWebGL(o)]),

@@ -917,12 +917,23 @@ def serializar(documento: dict) -> str:
     return json.dumps(documento, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
+def equivalentes(a: object, b: object) -> bool:
+    """Igual salvo el redondeo: las últimas cifras de seno, logaritmo o potencia cambian entre sistemas."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return list(a) == list(b) and all(equivalentes(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(equivalentes, a, b))
+    if isinstance(a, float) and isinstance(b, float):
+        return math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+    return type(a) is type(b) and a == b
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Genera o comprueba fixtures/fisica.json.")
     parser.add_argument(
         "--comprobar",
         action="store_true",
-        help="No escribe archivos; falla si fisica.json falta o difiere del cálculo actual.",
+        help="No escribe archivos; falla si fisica.json falta o difiere del cálculo actual en más que el redondeo.",
     )
     args = parser.parse_args(argv)
 
@@ -931,8 +942,7 @@ def main(argv: list[str] | None = None) -> int:
         if not SALIDA.exists():
             print(f"Falta {SALIDA}: ejecuta python scripts/fixtures.py", file=sys.stderr)
             return 1
-        actual = SALIDA.read_bytes().decode("utf-8")
-        if actual != texto:
+        if not equivalentes(json.loads(SALIDA.read_bytes()), json.loads(texto)):
             print(f"{SALIDA} no coincide con el generador: ejecuta python scripts/fixtures.py", file=sys.stderr)
             return 1
         print(f"Fixtures al día ({SALIDA.name}).")
