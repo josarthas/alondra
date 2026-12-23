@@ -3433,13 +3433,12 @@ return { x: P.map((p, k) => p * x + Q[k] * y), v: P.map((p, k) => p * vx + Q[k] 
 }
 const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const ajustado = (n, d) => Math.max(-1, Math.min(1, n / d));
 const vuelta = a => (a % TAU + TAU) % TAU;
 function aElementos(mu, x, v) {
 const r = Math.hypot(...x), h = cruz(x, v), H = Math.hypot(...h), v2 = punto(v, v), rv = punto(x, v);
 const exc = x.map((p, k) => ((v2 - mu / r) * p - rv * v[k]) / mu), e = Math.hypot(...exc), a = 1 / (2 / r - v2 / mu);
 if (!(H > 0) || !Number.isFinite(a)) return null;
-const i = Math.acos(ajustado(h[2], H)), N = Math.hypot(h[0], h[1]);
+const N = Math.hypot(h[0], h[1]), i = Math.atan2(N, h[2]);
 const nodoDefinido = N > 1e-12 * H, nodo = nodoDefinido ? Math.atan2(h[0], -h[1]) : 0;
 const u = [Math.cos(nodo), Math.sin(nodo), 0], w = cruz(h.map(c => c / H), u);
 const periastro = e > 1e-10 ? Math.atan2(punto(exc, w), punto(exc, u)) : 0;

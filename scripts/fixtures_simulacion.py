@@ -432,9 +432,11 @@ def construir_casos():
         yield caso(nombre, {**ocho, "tiempo": periodo / divisor}, varios_cuerpos,
                    ("1e-9", "1e-9", "1e-10", "1e-10"),
                    metodo_n + " Unidades adimensionales. Se usan condiciones iniciales redondeadas a ocho decimales.")
+    # Los encuentros cercanos amplifican el redondeo: cambiar el último bit en binario64 mueve el estado hasta 5e-8
+    # y la energía hasta 1.2e-8.
     yield caso("tres_cuerpos_pitagorico", {"g": 1, "masas": [3, 4, 5],
                "posiciones": [(1, 3), (-2, -1), (1, -1)], "velocidades": [(0, 0)] * 3, "tiempo": 10},
-               varios_cuerpos, ("1e-8", "1e-8", "1e-10", "1e-10"),
+               varios_cuerpos, ("1e-7", "1e-7", "1e-10", "5e-8"),
                metodo_n + " Unidades adimensionales. E = energía cinética más potencial de los tres pares.")
 
     metodo_1pn = ("Primer orden: 6πGM/[a(1 − e²)c²]. Integración adaptativa de orden 12 de la "

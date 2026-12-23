@@ -509,10 +509,10 @@
         "energia_final": -12.816666666666666
       },
       "tolerancia": {
-        "posiciones": 1e-08,
-        "velocidades": 1e-08,
+        "posiciones": 1e-07,
+        "velocidades": 1e-07,
         "energia_inicial": 1e-10,
-        "energia_final": 1e-10
+        "energia_final": 5e-08
       },
       "metodo": {
         "descripcion": "Gravedad newtoniana por pares, con punto medio modificado extrapolado a orden 12 y paso adaptativo. Unidades adimensionales. E = energía cinética más potencial de los tres pares.",

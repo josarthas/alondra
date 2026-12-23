@@ -429,6 +429,12 @@ for (const c of casos.filter(c => c.nombre.startsWith('kepler'))) {
   revisados++;
 }
 
+// La inclinación se mide bien también casi en el plano, donde acos perdería la mitad de las cifras.
+for (const i of [0, 1e-10, 1e-5, Math.PI / 2, Math.PI - 1e-10, Math.PI]) {
+  const q = deElementos(1, { a: 1, e: 0.3, i, nodo: 1, periastro: 0.5, media: 2 });
+  assert.ok(Math.abs(aElementos(1, q.x, q.v).i - i) <= 1e-15 * Math.max(1, i) * 4, `inclinación ${i}`);
+}
+
 // Tres cuerpos: la figura en ocho y el problema pitagórico, con el integrador de la biblioteca.
 for (const nombre of ['ocho_t_tercio', 'ocho_t', 'tres_cuerpos_pitagorico']) {
   const c = caso(nombre), e = c.entrada, s = new Cuerpos(e.g, 1, { relatividad: false, precision: 1e-13 });
@@ -437,7 +443,7 @@ for (const nombre of ['ocho_t_tercio', 'ocho_t', 'tres_cuerpos_pitagorico']) {
   s.avanzar(e.tiempo);
   lista(e.masas.map((_, i) => s.x(i).slice(0, 2)), c.esperado.posiciones, c.tolerancia.posiciones, nombre);
   lista(e.masas.map((_, i) => s.v(i).slice(0, 2)), c.esperado.velocidades, c.tolerancia.velocidades, nombre);
-  cerca(s.energia(), antes, 1e-10, nombre + ' energía');
+  assert.ok(Math.abs(s.energia() - antes) <= c.tolerancia.energia_final, nombre + ' energía');
   revisados++;
 }
 
@@ -1378,10 +1384,10 @@ const universoReintenta = (async () => {
 // Un programa que una escena ya confirmó no espera al aviso del navegador; uno que ya no hace falta da false.
 const esperaListos = (async () => {
   const { esperar } = require('../src/programas.js');
-  const gl = { isContextLost: () => false, getExtension: () => ({ COMPLETION_STATUS_KHR: 6 }), getProgramParameter: () => false };
-  const inicio = Date.now();
+  let preguntas = 0;
+  const gl = { isContextLost: () => false, getExtension: () => ({ COMPLETION_STATUS_KHR: 6 }), getProgramParameter: () => { preguntas++; return false; } };
   assert.equal(await esperar(gl, [{}], () => true, () => true), true);
-  assert.ok(Date.now() - inicio < 5000, 'sin esperar al límite');
+  assert.equal(preguntas, 0, 'sin preguntar al navegador');
   assert.equal(await esperar(gl, [{}], () => false, () => true), false, 'ya no vigente');
   assert.equal(await esperar({ ...gl, isContextLost: () => true }, [{}], () => true, () => true), false, 'contexto perdido');
 })();
